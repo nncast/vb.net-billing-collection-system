@@ -40,6 +40,7 @@ It allows administrators to create consumer records, generate electricity bills 
 - Track billing history and payment status
 - Record partial or full payments
 - Windows Forms interface with MySQL database integration
+- A dashboard window that can be resized and maximised: the sections and their lists take the extra room
 
 ## Development environment
 
