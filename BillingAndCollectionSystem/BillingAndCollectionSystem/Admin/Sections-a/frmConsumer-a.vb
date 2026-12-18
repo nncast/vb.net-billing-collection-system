@@ -1,6 +1,4 @@
 ﻿Public Class frmConsumer_a
-    Public adding As Boolean = False
-    Public updating As Boolean = False
     Public consumerId As Integer = Nothing
 
     Private Sub frmConsumer_a_Load(sender As Object, e As EventArgs) Handles MyBase.Load
@@ -9,9 +7,7 @@
     End Sub
 
     Public Sub loadform()
-        btnnew.Enabled = True
-        btnsave.Enabled = False
-        pnlinput.Enabled = False
+        consumerId = Nothing
         fill()
     End Sub
 
@@ -39,19 +35,20 @@
         End If
     End Sub
 
-    Public Sub clearfields()
-        txtfname.Clear()
-        txtlname.Clear()
-        txtphone.Clear()
-        txtaddress.Clear()
+    ' New, Update and the list's double-click all go through the same dialog:
+    ' it takes the consumer id -- 0 to add -- and answers with its DialogResult.
+    Private Sub OpenConsumer(recordId As Integer)
+        Using dlg As New DlgConsumer()
+            dlg.RecordID = recordId
+            If dlg.ShowDialog(Me) = DialogResult.OK Then
+                fill()
+                consumerId = Nothing
+            End If
+        End Using
     End Sub
 
     Private Sub btnnew_Click(sender As Object, e As EventArgs) Handles btnnew.Click
-        enablebuttons()
-        clearfields()
-        consumerId = Nothing
-        adding = True
-        pnlinput.Enabled = True
+        OpenConsumer(0)
     End Sub
 
     Private Sub btnupdate_Click(sender As Object, e As EventArgs) Handles btnupdate.Click
@@ -59,46 +56,20 @@
             MsgBox("Select a consumer to update.", MsgBoxStyle.Information, "No Selection")
             Exit Sub
         End If
-
-        enablebuttons()
-        updating = True
-        pnlinput.Enabled = True
+        OpenConsumer(consumerId)
     End Sub
 
-    Private Sub btnsave_Click(sender As Object, e As EventArgs) Handles btnsave.Click
-        ' The phone box is masked, so an empty one still contains its "-" literals.
-        If txtfname.Text.Trim() = "" Or txtlname.Text.Trim() = "" Or Not txtphone.MaskCompleted Or txtaddress.Text.Trim() = "" Then
-            MsgBox("All fields are required.", MsgBoxStyle.Critical, "Validation Error")
-            Return
+    Private Sub lvconsumer_SelectedIndexChanged(sender As Object, e As EventArgs) Handles lvconsumer.SelectedIndexChanged
+        If lvconsumer.SelectedItems.Count = 0 Then
+            consumerId = Nothing
+            Exit Sub
         End If
+        consumerId = CInt(lvconsumer.SelectedItems(0).SubItems(0).Text)
+    End Sub
 
-        Dim saved As Boolean = False
-
-        If adding Then
-            If MsgBox("Add new consumer?", MsgBoxStyle.Question + MsgBoxStyle.YesNo, "Confirm") = MsgBoxResult.Yes Then
-                saved = SetQuery("INSERT INTO tblconsumers (fname, lname, phone, address) VALUES (@fname, @lname, @phone, @address)",
-                                 P("@fname", txtfname.Text.Trim()), P("@lname", txtlname.Text.Trim()),
-                                 P("@phone", txtphone.Text.Trim()), P("@address", txtaddress.Text.Trim()))
-                If saved Then Toast.Notify("Consumer added successfully!")
-            End If
-        ElseIf updating Then
-            If MsgBox("Update this consumer?", MsgBoxStyle.Question + MsgBoxStyle.YesNo, "Confirm") = MsgBoxResult.Yes Then
-                saved = SetQuery("UPDATE tblconsumers SET fname = @fname, lname = @lname, phone = @phone, address = @address WHERE id = @id",
-                                 P("@fname", txtfname.Text.Trim()), P("@lname", txtlname.Text.Trim()),
-                                 P("@phone", txtphone.Text.Trim()), P("@address", txtaddress.Text.Trim()), P("@id", consumerId))
-                If saved Then Toast.Notify("Consumer updated successfully!")
-            End If
-        End If
-
-        If Not saved Then Exit Sub
-
-        adding = False
-        updating = False
-        consumerId = Nothing
-        fill()
-        clearfields()
-        disablebuttons()
-        pnlinput.Enabled = False
+    Private Sub lvconsumer_DoubleClick(sender As Object, e As EventArgs) Handles lvconsumer.DoubleClick
+        If lvconsumer.SelectedItems.Count = 0 Then Exit Sub
+        OpenConsumer(CInt(lvconsumer.SelectedItems(0).SubItems(0).Text))
     End Sub
 
     Private Sub btndelete_Click(sender As Object, e As EventArgs) Handles btndelete.Click
@@ -112,69 +83,13 @@
             If SetQuery("DELETE FROM tblconsumers WHERE id = @id", P("@id", consumerId)) Then
                 consumerId = Nothing
                 fill()
-                clearfields()
                 Toast.Notify("Consumer and all related data deleted successfully!")
             End If
         End If
     End Sub
 
-    Private Sub lvconsumer_DoubleClick(sender As Object, e As EventArgs) Handles lvconsumer.DoubleClick
-        If adding Or updating Or lvconsumer.SelectedItems.Count = 0 Then Exit Sub
-
-        consumerId = CInt(lvconsumer.SelectedItems(0).SubItems(0).Text)
-        GetQuery("SELECT * FROM tblconsumers WHERE id = @id", "tblconsumers", P("@id", consumerId))
-
-        If ds.Tables("tblconsumers").Rows.Count > 0 Then
-            Dim row As DataRow = ds.Tables("tblconsumers").Rows(0)
-            txtfname.Text = row("fname").ToString()
-            txtlname.Text = row("lname").ToString()
-            txtphone.Text = row("phone").ToString()
-            txtaddress.Text = row("address").ToString()
-        End If
-
-        btnupdate.Enabled = True
-        btndelete.Enabled = True
-    End Sub
-
-    Private Sub btncancel_Click(sender As Object, e As EventArgs) Handles btncancel.Click
-        If adding Then
-            If MsgBox("Cancel adding?", MsgBoxStyle.Question + MsgBoxStyle.YesNo, "Cancel") = MsgBoxResult.Yes Then
-                adding = False
-            Else
-                Exit Sub
-            End If
-        ElseIf updating Then
-            If MsgBox("Cancel updating?", MsgBoxStyle.Question + MsgBoxStyle.YesNo, "Cancel") = MsgBoxResult.Yes Then
-                updating = False
-            Else
-                Exit Sub
-            End If
-        End If
-
-        consumerId = Nothing
-        disablebuttons()
-        clearfields()
-        pnlinput.Enabled = False
-    End Sub
-
     Private Sub txtsearch_TextChanged(sender As Object, e As EventArgs) Handles txtsearch.TextChanged
         fill()
-    End Sub
-
-    Public Sub enablebuttons()
-        btnnew.Enabled = False
-        btnupdate.Enabled = False
-        btndelete.Enabled = False
-        btncancel.Enabled = True
-        btnsave.Enabled = True
-    End Sub
-
-    Public Sub disablebuttons()
-        btnnew.Enabled = True
-        btnupdate.Enabled = True
-        btndelete.Enabled = True
-        btncancel.Enabled = True
-        btnsave.Enabled = False
     End Sub
 
     ' Window resizing. Holds the window to the size this layout was drawn
@@ -183,6 +98,5 @@
         Responsive.Hold(Me)
         Responsive.Fill(Me.lvconsumer)
         Responsive.Follow(Me.rec, Responsive.Follows.Width Or Responsive.Follows.Height)
-        Responsive.Follow(Me.RectangleShape1, Responsive.Follows.Width)
     End Sub
 End Class

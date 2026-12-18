@@ -130,6 +130,36 @@
     <Compile Include="Admin\Sections-a\frmPayments.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="Admin\Sections-a\DlgBill.Designer.vb">
+      <DependentUpon>DlgBill.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\Sections-a\DlgBill.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Admin\Sections-a\DlgConsumer.Designer.vb">
+      <DependentUpon>DlgConsumer.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\Sections-a\DlgConsumer.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Admin\Sections-a\DlgPayment.Designer.vb">
+      <DependentUpon>DlgPayment.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\Sections-a\DlgPayment.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Admin\Sections-a\DlgRate.Designer.vb">
+      <DependentUpon>DlgRate.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\Sections-a\DlgRate.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Admin\Sections-a\DlgReading.Designer.vb">
+      <DependentUpon>DlgReading.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\Sections-a\DlgReading.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Admin\Sections-a\frmRate.Designer.vb">
       <DependentUpon>frmRate.vb</DependentUpon>
     </Compile>

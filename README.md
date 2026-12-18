@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-0.4.0-F5A300?style=flat-square" alt="version">
+  <img src="https://img.shields.io/badge/version-0.5.0-F5A300?style=flat-square" alt="version">
   <img src="https://img.shields.io/badge/status-complete-1A7F37?style=flat-square" alt="status">
   <img src="https://img.shields.io/badge/VB.NET-Windows_Forms-512BD4?style=flat-square&logo=dotnet&logoColor=white" alt="VB.NET">
   <img src="https://img.shields.io/badge/.NET_Framework-4.8.1-512BD4?style=flat-square&logo=dotnet&logoColor=white" alt=".NET Framework">
@@ -11,9 +11,9 @@
 </p>
 
 <p align="center">
-  <b>Download v0.4.0:</b>
-  <a href="https://github.com/nncast/vb.net-billing-collection-system/releases/download/v0.4.0/BillingAndCollectionSystem-v0.4.0-Windows.zip">Windows (.zip)</a> ·
-  <a href="https://github.com/nncast/vb.net-billing-collection-system/archive/refs/tags/v0.4.0.zip">Source (.zip)</a> |
+  <b>Download v0.5.0:</b>
+  <a href="https://github.com/nncast/vb.net-billing-collection-system/releases/download/v0.5.0/BillingAndCollectionSystem-v0.5.0-Windows.zip">Windows (.zip)</a> ·
+  <a href="https://github.com/nncast/vb.net-billing-collection-system/archive/refs/tags/v0.5.0.zip">Source (.zip)</a> |
   <a href="https://github.com/nncast/vb.net-billing-collection-system/releases">All releases</a>
 </p>
 
@@ -22,7 +22,7 @@
 **VOLT** is a desktop billing and collection system developed in **VB.NET** for utility service providers to manage consumer billing and payments.
 It allows administrators to create consumer records, generate electricity bills based on meter readings, and track collections and payments.
 
-> **Current version: v0.4.0** — readings, bills and payments are handled by a logic module of their own, and an Activity Log section records what changed and when. See [Releases](https://github.com/nncast/vb.net-billing-collection-system/releases) for what changed in each version.
+> **Current version: v0.5.0** — adding and editing happen in a dialog of their own, so every screen is its list, its search box and three buttons. See [Releases](https://github.com/nncast/vb.net-billing-collection-system/releases) for what changed in each version.
 
 <p align="center">
   <img src="assets/screenshots/home.png" width="400" alt="Home dashboard"/>
@@ -31,6 +31,8 @@ It allows administrators to create consumer records, generate electricity bills 
   <img src="assets/screenshots/bills.png" width="400" alt="Bills"/>
   <img src="assets/screenshots/payments.png" width="400" alt="Payments"/>
   <img src="assets/screenshots/reports.png" width="400" alt="Monthly report"/>
+  <img src="assets/screenshots/dialog-bill.png" width="400" alt="The new bill dialog"/>
+  <img src="assets/screenshots/dialog-rate.png" width="400" alt="The new rate dialog"/>
 </p>
 
 ## Features
@@ -40,6 +42,7 @@ It allows administrators to create consumer records, generate electricity bills 
 - Track billing history and payment status
 - Record partial or full payments
 - Windows Forms interface with MySQL database integration
+- Adding and editing happen in a dialog, so each section is its list and a cancelled edit writes nothing
 - A dashboard window that can be resized and maximised: the sections and their lists take the extra room
 
 ## Development environment
@@ -67,14 +70,14 @@ It allows administrators to create consumer records, generate electricity bills 
 
 **Windows build (no Visual Studio needed)**
 
-1. Download [`BillingAndCollectionSystem-v0.4.0-Windows.zip`](https://github.com/nncast/vb.net-billing-collection-system/releases/download/v0.4.0/BillingAndCollectionSystem-v0.4.0-Windows.zip) from the [v0.4.0 release](https://github.com/nncast/vb.net-billing-collection-system/releases/tag/v0.4.0) and extract it.
+1. Download [`BillingAndCollectionSystem-v0.5.0-Windows.zip`](https://github.com/nncast/vb.net-billing-collection-system/releases/download/v0.5.0/BillingAndCollectionSystem-v0.5.0-Windows.zip) from the [v0.5.0 release](https://github.com/nncast/vb.net-billing-collection-system/releases/tag/v0.5.0) and extract it.
 2. Start MySQL (XAMPP, WAMP, or another server) and import `database/dbbilling.sql` from the extracted folder.
 3. If your MySQL server, port, user or password differ from `localhost:3306` / `root` / no password, open `BillingAndCollectionSystem.exe.config` in Notepad and edit the `BillingDb` connection string.
 4. Run `BillingAndCollectionSystem.exe`.
 
 **From source**
 
-1. Clone the repository, or download the [source .zip](https://github.com/nncast/vb.net-billing-collection-system/archive/refs/tags/v0.4.0.zip).
+1. Clone the repository, or download the [source .zip](https://github.com/nncast/vb.net-billing-collection-system/archive/refs/tags/v0.5.0.zip).
    ```bash
    git clone https://github.com/nncast/vb.net-billing-collection-system.git
    ```
