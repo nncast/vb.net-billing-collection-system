@@ -89,12 +89,6 @@
     End Sub
 
     ' Amount still owed on a bill, ignoring one payment (the one being edited).
-    Private Function RemainingBalance(billId As Integer, Optional excludePaymentId As Integer = -1) As Decimal
-        Dim billAmount As Decimal = Convert.ToDecimal(GetValue("SELECT amount FROM tblbills WHERE id = @b", P("@b", billId)))
-        Dim paid As Decimal = Convert.ToDecimal(GetValue("SELECT IFNULL(SUM(amount), 0) FROM tblpayments WHERE billid = @b AND id <> @p", P("@b", billId), P("@p", excludePaymentId)))
-        Return billAmount - paid
-    End Function
-
     ' Double-clicking a pending bill starts its payment (no need to press New first).
     Private Sub lvbills_DoubleClick(sender As Object, e As EventArgs) Handles lvbills.DoubleClick
         If updating Or lvbills.SelectedItems.Count = 0 Then Exit Sub
@@ -177,24 +171,10 @@
             Exit Sub
         End If
 
-        ' Total payments may never exceed the bill, whether adding or editing a payment.
-        If payAmount > RemainingBalance(billId, If(updating, selectedPaymentID, -1)) Then
-            MsgBox("Payment exceeds remaining balance.", MsgBoxStyle.Exclamation)
-            Exit Sub
-        End If
-
         Try
-            BeginTransaction()
-            If adding Then
-                Execute("INSERT INTO tblpayments (billid, date, amount) VALUES (@b, @d, @a)", P("@b", billId), P("@d", payDate), P("@a", payAmount))
-            Else
-                Execute("UPDATE tblpayments SET date = @d, amount = @a WHERE id = @id", P("@d", payDate), P("@a", payAmount), P("@id", selectedPaymentID))
-            End If
-            UpdateBillStatus(billId)
-            CommitTransaction()
+            BillingLogic.SavePayment(If(adding, 0, selectedPaymentID), billId, CDate(payDate), payAmount)
         Catch ex As Exception
-            RollbackTransaction()
-            MsgBox("Could not save the payment: " & ex.Message, MsgBoxStyle.Critical)
+            MsgBox(ex.Message, MsgBoxStyle.Critical)
             Exit Sub
         End Try
 
@@ -246,13 +226,9 @@
         If MsgBox("Delete selected payment?", MsgBoxStyle.Question + MsgBoxStyle.YesNo) = MsgBoxResult.Yes Then
             Dim billId As Integer = CInt(txtbillid.Text)
             Try
-                BeginTransaction()
-                Execute("DELETE FROM tblpayments WHERE id = @id", P("@id", selectedPaymentID))
-                UpdateBillStatus(billId)
-                CommitTransaction()
+                BillingLogic.DeletePayment(selectedPaymentID, billId)
             Catch ex As Exception
-                RollbackTransaction()
-                MsgBox("Could not delete the payment: " & ex.Message, MsgBoxStyle.Critical)
+                MsgBox(ex.Message, MsgBoxStyle.Critical)
                 Exit Sub
             End Try
 
@@ -271,15 +247,6 @@
         lblremaining.Text = "₱ 0.00"
         dtpdate.Value = Today
         selectedPaymentID = -1
-    End Sub
-
-    ' Recalculates a bill's status from its payments. Call inside a transaction.
-    Public Sub UpdateBillStatus(billId As Integer)
-        Dim billAmount As Object = GetValue("SELECT amount FROM tblbills WHERE id = @b", P("@b", billId))
-        If billAmount Is Nothing Then Exit Sub
-
-        Dim totalPaid As Decimal = Convert.ToDecimal(GetValue("SELECT IFNULL(SUM(amount), 0) FROM tblpayments WHERE billid = @b", P("@b", billId)))
-        Execute("UPDATE tblbills SET status = @s WHERE id = @b", P("@s", frmBills.BillStatus(Convert.ToDecimal(billAmount), totalPaid)), P("@b", billId))
     End Sub
 
     Private Sub txtsearch_TextChanged(sender As Object, e As EventArgs) Handles txtsearch.TextChanged

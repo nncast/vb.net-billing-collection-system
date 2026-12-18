@@ -125,6 +125,22 @@ CREATE TABLE tblpayments (
     ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB;
 
+-- ----------------------------------------------------------------------------
+--  tblactivitylog - what the program did and when. There is no sign-in, so
+--  no user is recorded against a line. Rows are written by LogActivity in
+--  Globals.vb, inside the same transaction as the work they describe.
+-- ----------------------------------------------------------------------------
+DROP TABLE IF EXISTS tblactivitylog;
+CREATE TABLE tblactivitylog (
+  id        INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  module    VARCHAR(100) NOT NULL,
+  action    VARCHAR(50)  NOT NULL,
+  recordid  INT          NULL,
+  loggedat  TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  KEY idx_activitylog_time (loggedat)
+) ENGINE=InnoDB;
+
 SET FOREIGN_KEY_CHECKS = 1;
 
 -- ============================================================================

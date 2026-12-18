@@ -56,6 +56,7 @@ Partial Class frmDashboard
         Me.ShapeContainer2 = New Microsoft.VisualBasic.PowerPacks.ShapeContainer()
         Me.shapereadings = New Microsoft.VisualBasic.PowerPacks.RectangleShape()
         Me.lblrate = New System.Windows.Forms.Label()
+        Me.lbllog = New System.Windows.Forms.Label()
         Me.Panel12 = New System.Windows.Forms.Panel()
         Me.Panel2 = New System.Windows.Forms.Panel()
         Me.Panel9 = New System.Windows.Forms.Panel()
@@ -117,6 +118,7 @@ Partial Class frmDashboard
         Me.Panel1.Controls.Add(Me.Panel7)
         Me.Panel1.Controls.Add(Me.Panel6)
         Me.Panel1.Controls.Add(Me.Panel5)
+        Me.Panel1.Controls.Add(Me.lbllog)
         Me.Panel1.Controls.Add(Me.lblrate)
         Me.Panel1.Controls.Add(Me.Panel12)
         Me.Panel1.Location = New System.Drawing.Point(0, 0)
@@ -479,6 +481,17 @@ Partial Class frmDashboard
         Me.lblrate.Text = "Rate"
         Me.lblrate.TextAlign = System.Drawing.ContentAlignment.MiddleCenter
         '
+        'lbllog
+        '
+        Me.lbllog.BackColor = System.Drawing.Color.FromArgb(CType(CType(232, Byte), Integer), CType(CType(228, Byte), Integer), CType(CType(227, Byte), Integer))
+        Me.lbllog.ForeColor = System.Drawing.Color.FromArgb(CType(CType(48, Byte), Integer), CType(CType(48, Byte), Integer), CType(CType(48, Byte), Integer))
+        Me.lbllog.Location = New System.Drawing.Point(21, 590)
+        Me.lbllog.Name = "lbllog"
+        Me.lbllog.Size = New System.Drawing.Size(291, 35)
+        Me.lbllog.TabIndex = 1
+        Me.lbllog.Text = "Activity Log"
+        Me.lbllog.TextAlign = System.Drawing.ContentAlignment.MiddleCenter
+        '
         'Panel12
         '
         Me.Panel12.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
@@ -820,6 +833,7 @@ Partial Class frmDashboard
     Friend WithEvents ShapeContainer9 As Microsoft.VisualBasic.PowerPacks.ShapeContainer
     Friend WithEvents RectangleShape2 As Microsoft.VisualBasic.PowerPacks.RectangleShape
     Friend WithEvents lblrate As System.Windows.Forms.Label
+    Friend WithEvents lbllog As System.Windows.Forms.Label
     Friend WithEvents Panel12 As System.Windows.Forms.Panel
     Friend WithEvents Label3 As System.Windows.Forms.Label
     Friend WithEvents FlowLayoutPanel1 As System.Windows.Forms.FlowLayoutPanel

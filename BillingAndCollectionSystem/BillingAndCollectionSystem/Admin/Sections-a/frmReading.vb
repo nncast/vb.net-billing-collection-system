@@ -292,12 +292,11 @@
             Exit Sub
         End If
 
-        Dim billIdValue As Object = GetValue("SELECT id FROM tblbills WHERE readingid = @r", P("@r", selectedReadingID))
-        Dim billExists As Boolean = billIdValue IsNot Nothing
-        Dim billID As Integer = If(billExists, CInt(billIdValue), -1)
+        Dim billID As Integer = BillingLogic.BillForReading(selectedReadingID)
+        Dim billExists As Boolean = billID > 0
 
         If billExists Then
-            Dim paymentCount As Integer = CInt(GetValue("SELECT COUNT(*) FROM tblpayments WHERE billid = @b", P("@b", billID)))
+            Dim paymentCount As Integer = BillingLogic.PaymentCountFor(billID)
 
             If paymentCount > 0 Then
                 If MsgBox("This reading is linked to a bill with " & paymentCount & " payment(s). Deleting it will also delete all related transactions. Continue?", MsgBoxStyle.Critical + MsgBoxStyle.YesNo, "Confirm Deletion") <> MsgBoxResult.Yes Then
@@ -308,16 +307,9 @@
 
         If MsgBox("Are you sure you want to delete this reading record?", MsgBoxStyle.Question + MsgBoxStyle.YesNo, "Delete Reading") = MsgBoxResult.Yes Then
             Try
-                BeginTransaction()
-                If billExists Then
-                    Execute("DELETE FROM tblpayments WHERE billid = @b", P("@b", billID))
-                    Execute("DELETE FROM tblbills WHERE id = @b", P("@b", billID))
-                End If
-                Execute("DELETE FROM tblreadings WHERE id = @r", P("@r", selectedReadingID))
-                CommitTransaction()
+                BillingLogic.DeleteReading(selectedReadingID)
             Catch ex As Exception
-                RollbackTransaction()
-                MsgBox("Could not delete the reading: " & ex.Message, MsgBoxStyle.Critical)
+                MsgBox(ex.Message, MsgBoxStyle.Critical)
                 Exit Sub
             End Try
 
