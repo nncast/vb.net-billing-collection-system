@@ -67,7 +67,7 @@ Public Class frmDashboard
     End Sub
 
     Public locationNames As New List(Of String) From {
-        "Home", "Consumer", "Readings", "Bills", "Payment", "Reports", "Rate"
+        "Home", "Consumer", "Readings", "Bills", "Payment", "Reports", "Rate", "Activity Log"
     }
 
     Private Sub NavigationItem_Click(sender As Object, e As EventArgs)
@@ -118,6 +118,12 @@ Public Class frmDashboard
             lblloc.Text = "Dashboard        /"
             lblloc2.Text = locationNames(index)
         End If
+    End Sub
+
+    Private Sub lbllog_Click(sender As Object, e As EventArgs) Handles lbllog.Click
+        SetActive(lblList.IndexOf(lbllog))
+        switchPanel(frmActivityLog)
+        frmActivityLog.loadform()
     End Sub
 
     Private Sub lblrate_Click(sender As Object, e As EventArgs) Handles lblrate.Click

@@ -137,68 +137,20 @@
             Exit Sub
         End If
 
-        GetQuery("SELECT prev, curr FROM tblreadings WHERE id = @id", "readingval", P("@id", readid))
-        If ds.Tables("readingval").Rows.Count = 0 Then
-            MsgBox("Reading #" & readid & " does not exist.", MsgBoxStyle.Exclamation)
-            Exit Sub
-        End If
-
-        Dim prev As Decimal = Convert.ToDecimal(ds.Tables("readingval").Rows(0)("prev"))
-        Dim curr As Decimal = Convert.ToDecimal(ds.Tables("readingval").Rows(0)("curr"))
-
-        If curr < prev Then
-            MsgBox("Invalid reading: Current reading cannot be less than previous.", MsgBoxStyle.Critical)
-            Exit Sub
-        End If
-
-        If CInt(GetValue("SELECT COUNT(*) FROM tblbills WHERE readingid = @r AND id <> @id", P("@r", readid), P("@id", If(updating, selectedBillID, -1)))) > 0 Then
-            MsgBox("A bill for this reading already exists.", MsgBoxStyle.Exclamation)
-            Exit Sub
-        End If
-
-        Dim duedate As String = dtpdate.Value.ToString("yyyy-MM-dd")
         Dim requestedStatus As String = cmbstatus.SelectedItem.ToString()
-        Dim billID As Integer = selectedBillID
-        Dim autoPayment As Decimal = 0
-        Dim finalStatus As String = ""
-
+        Dim saved As BillingLogic.BillSaved
         Try
-            BeginTransaction()
-
-            If adding Then
-                Execute("INSERT INTO tblbills (readingid, duedate, amount, status) VALUES (@r, @due, @amount, 'Unpaid')",
-                        P("@r", readid), P("@due", duedate), P("@amount", amount))
-                billID = GetLastInsertedID()
-            Else
-                Execute("UPDATE tblbills SET readingid = @r, duedate = @due, amount = @amount WHERE id = @id",
-                        P("@r", readid), P("@due", duedate), P("@amount", amount), P("@id", billID))
-            End If
-
-            Dim totalPaid As Decimal = Convert.ToDecimal(GetValue("SELECT IFNULL(SUM(amount), 0) FROM tblpayments WHERE billid = @b", P("@b", billID)))
-
-            ' Marking a bill as Paid records a payment for whatever is still owed.
-            If requestedStatus = "Paid" AndAlso totalPaid < amount Then
-                autoPayment = amount - totalPaid
-                Execute("INSERT INTO tblpayments (billid, date, amount) VALUES (@b, CURDATE(), @amount)", P("@b", billID), P("@amount", autoPayment))
-                totalPaid = amount
-            End If
-
-            ' The stored status always matches the payments on the bill.
-            finalStatus = BillStatus(amount, totalPaid)
-            Execute("UPDATE tblbills SET status = @status WHERE id = @id", P("@status", finalStatus), P("@id", billID))
-
-            CommitTransaction()
+            saved = BillingLogic.SaveBill(If(adding, 0, selectedBillID), readid, dtpdate.Value, amount, requestedStatus)
         Catch ex As Exception
-            RollbackTransaction()
-            MsgBox("Could not save the bill: " & ex.Message, MsgBoxStyle.Critical)
+            MsgBox(ex.Message, MsgBoxStyle.Critical)
             Exit Sub
         End Try
 
         Dim note As String = ""
-        If autoPayment > 0 Then
-            note = " A payment of " & autoPayment.ToString("N2") & " was recorded because it was marked as Paid."
-        ElseIf finalStatus <> requestedStatus Then
-            note = " Its status is " & finalStatus & ", to match the payments already recorded."
+        If saved.AutoPayment > 0 Then
+            note = " A payment of " & saved.AutoPayment.ToString("N2") & " was recorded because it was marked as Paid."
+        ElseIf saved.FinalStatus <> requestedStatus Then
+            note = " Its status is " & saved.FinalStatus & ", to match the payments already recorded."
         End If
         Toast.Notify(If(adding, "Bill added successfully!", "Bill updated successfully!") & note)
 
@@ -212,13 +164,6 @@
         pnlinput.Enabled = False
         pnlinput2.Enabled = True
     End Sub
-
-    Public Shared Function BillStatus(amount As Decimal, totalPaid As Decimal) As String
-        If totalPaid >= amount Then Return "Paid"
-        If totalPaid > 0 Then Return "Partial"
-        Return "Unpaid"
-    End Function
-
 
     Private Sub btnupdate_Click(sender As Object, e As EventArgs) Handles btnupdate.Click
         If selectedBillID = -1 Then
@@ -237,7 +182,7 @@
             Exit Sub
         End If
 
-        Dim paymentCount As Integer = CInt(GetValue("SELECT COUNT(*) FROM tblpayments WHERE billid = @b", P("@b", selectedBillID)))
+        Dim paymentCount As Integer = BillingLogic.PaymentCountFor(selectedBillID)
         If paymentCount > 0 Then
             If MsgBox("This bill has " & paymentCount & " payment(s). Deleting it will remove all related payments. Continue?", MsgBoxStyle.Critical + MsgBoxStyle.YesNo, "Confirm Deletion") <> MsgBoxResult.Yes Then
                 Exit Sub
@@ -247,13 +192,9 @@
         End If
 
         Try
-            BeginTransaction()
-            Execute("DELETE FROM tblpayments WHERE billid = @b", P("@b", selectedBillID))
-            Execute("DELETE FROM tblbills WHERE id = @b", P("@b", selectedBillID))
-            CommitTransaction()
+            BillingLogic.DeleteBill(selectedBillID)
         Catch ex As Exception
-            RollbackTransaction()
-            MsgBox("Could not delete the bill: " & ex.Message, MsgBoxStyle.Critical)
+            MsgBox(ex.Message, MsgBoxStyle.Critical)
             Exit Sub
         End Try
 
