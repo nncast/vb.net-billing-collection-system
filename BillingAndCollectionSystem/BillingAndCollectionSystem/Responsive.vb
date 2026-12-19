@@ -27,6 +27,7 @@ Public Module Responsive
     ' Call it from the form's Load handler: by then the designer has applied
     ' the border style, so the frame is counted in.
     Public Sub Hold(window As Form)
+        AppIcon.Apply(window)
         If window Is Nothing Then Return
         If Not window.TopLevel Then Return
 

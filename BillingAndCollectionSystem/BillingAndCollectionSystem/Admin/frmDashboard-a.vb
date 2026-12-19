@@ -5,6 +5,7 @@ Public Class frmDashboard
     Private ReadOnly timer As New Timer()
 
     Private Sub frmDashboard_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+        AppIcon.Hook()
         fill()
     End Sub
 

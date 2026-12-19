@@ -8,6 +8,7 @@
     <OutputType>WinExe</OutputType>
     <StartupObject>BillingAndCollectionSystem.My.MyApplication</StartupObject>
     <RootNamespace>BillingAndCollectionSystem</RootNamespace>
+    <ApplicationIcon>billing.ico</ApplicationIcon>
     <AssemblyName>BillingAndCollectionSystem</AssemblyName>
     <FileAlignment>512</FileAlignment>
     <MyType>WindowsForms</MyType>
@@ -184,6 +185,7 @@
     <Compile Include="Admin\Sections-a\frmReport.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="AppIcon.vb" />
     <Compile Include="Conn.vb" />
     <Compile Include="BillingLogic.vb" />
     <Compile Include="Responsive.vb" />
@@ -299,4 +301,7 @@
   <Target Name="AfterBuild">
   </Target>
   -->
+  <ItemGroup>
+    <EmbeddedResource Include="billing.ico" />
+  </ItemGroup>
 </Project>
