@@ -1,4 +1,6 @@
-﻿' Creating and editing a bill both happen here. The caller sets RecordID -- 0
+﻿Imports Sash.UI.Controls
+
+' Creating and editing a bill both happen here. The caller sets RecordID -- 0
 ' to create, a bill id to edit -- and reads the DialogResult.
 '
 ' Bills go out in batches, so a new one does not close the dialog: it saves,
@@ -99,37 +101,31 @@ Public Class DlgBill
         Dim readid As Integer
         Dim amount As Decimal
 
-        If txtreadid.Text.Trim() = "" Or txtamount.Text.Trim() = "" Then
-            MsgBox("Please select a reading and compute amount.", MsgBoxStyle.Exclamation)
+        If Not SashField.AllFilled(txtreadid, dtpdate, txtamount, cmbstatus) Then Exit Sub
+
+        If Not Integer.TryParse(txtreadid.Text.Trim(), readid) Then
+            txtreadid.Refuse("Enter a number")
             Exit Sub
         End If
 
-        If Not Integer.TryParse(txtreadid.Text.Trim(), readid) Then
-            MsgBox("Invalid reading ID.", MsgBoxStyle.Exclamation)
+        Dim duedate As Date = dtpdate.Value.Value
+
+        ' Only new bills need a future due date; an existing bill may already be overdue
+        ' and still has to be editable (e.g. to mark it as paid).
+        If RecordID = 0 AndAlso duedate < Today Then
+            dtpdate.Refuse("This cannot be in the past")
             Exit Sub
         End If
 
         If Not Decimal.TryParse(txtamount.Text.Trim(), amount) OrElse amount < 0 Then
-            MsgBox("Invalid amount format.", MsgBoxStyle.Exclamation)
-            Exit Sub
-        End If
-
-        If cmbstatus.SelectedIndex = -1 Then
-            MsgBox("Please select a bill status.", MsgBoxStyle.Exclamation)
-            Exit Sub
-        End If
-
-        ' Only new bills need a future due date; an existing bill may already be overdue
-        ' and still has to be editable (e.g. to mark it as paid).
-        If RecordID = 0 AndAlso dtpdate.Value.Date < Today Then
-            MsgBox("Due date cannot be in the past.", MsgBoxStyle.Exclamation)
+            txtamount.Refuse("Enter an amount")
             Exit Sub
         End If
 
         Dim requestedStatus As String = cmbstatus.SelectedItem.ToString()
         Dim saved As BillingLogic.BillSaved
         Try
-            saved = BillingLogic.SaveBill(RecordID, readid, dtpdate.Value, amount, requestedStatus)
+            saved = BillingLogic.SaveBill(RecordID, readid, duedate, amount, requestedStatus)
         Catch ex As Exception
             MsgBox(ex.Message, MsgBoxStyle.Critical)
             Exit Sub
@@ -162,8 +158,8 @@ Public Class DlgBill
     End Sub
 
     Public Sub clearFields()
-        txtreadid.Clear()
-        txtamount.Clear()
+        txtreadid.Text = ""
+        txtamount.Text = ""
         cmbstatus.SelectedIndex = 0
         dtpdate.Value = Today
     End Sub

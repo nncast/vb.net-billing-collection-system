@@ -1,4 +1,6 @@
-﻿' Adding and editing a consumer both happen here. The caller sets RecordID --
+﻿Imports Sash.UI.Controls
+
+' Adding and editing a consumer both happen here. The caller sets RecordID --
 ' 0 to add, a consumer id to edit -- and reads the DialogResult: OK means the
 ' consumer was written, anything else means nothing was.
 Public Class DlgConsumer
@@ -34,10 +36,20 @@ Public Class DlgConsumer
         txtaddress.Text = row("address").ToString()
     End Sub
 
+    ' What was typed, as 0000-000-0000 whether or not the dashes were typed, or ""
+    ' when it is not eleven digits.
+    Private Function PhoneNumber() As String
+        Dim digits As String = txtphone.Text.Replace("-", "").Replace(" ", "")
+        If Not digits Like "###########" Then Return ""
+        Return digits.Substring(0, 4) & "-" & digits.Substring(4, 3) & "-" & digits.Substring(7)
+    End Function
+
     Private Sub btnsave_Click(sender As Object, e As EventArgs) Handles btnsave.Click
-        ' The phone box is masked, so an empty one still contains its "-" literals.
-        If txtfname.Text.Trim() = "" Or txtlname.Text.Trim() = "" Or Not txtphone.MaskCompleted Or txtaddress.Text.Trim() = "" Then
-            MsgBox("All fields are required.", MsgBoxStyle.Critical, "Validation Error")
+        If Not SashField.AllFilled(txtfname, txtlname, txtphone, txtaddress) Then Exit Sub
+
+        Dim phone As String = PhoneNumber()
+        If phone = "" Then
+            txtphone.Refuse("Enter 11 digits")
             Exit Sub
         End If
 
@@ -45,12 +57,12 @@ Public Class DlgConsumer
         If RecordID > 0 Then
             saved = SetQuery("UPDATE tblconsumers SET fname = @fname, lname = @lname, phone = @phone, address = @address WHERE id = @id",
                              P("@fname", txtfname.Text.Trim()), P("@lname", txtlname.Text.Trim()),
-                             P("@phone", txtphone.Text.Trim()), P("@address", txtaddress.Text.Trim()), P("@id", RecordID))
+                             P("@phone", phone), P("@address", txtaddress.Text.Trim()), P("@id", RecordID))
             If saved Then Toast.Notify("Consumer updated successfully!")
         Else
             saved = SetQuery("INSERT INTO tblconsumers (fname, lname, phone, address) VALUES (@fname, @lname, @phone, @address)",
                              P("@fname", txtfname.Text.Trim()), P("@lname", txtlname.Text.Trim()),
-                             P("@phone", txtphone.Text.Trim()), P("@address", txtaddress.Text.Trim()))
+                             P("@phone", phone), P("@address", txtaddress.Text.Trim()))
             If saved Then Toast.Notify("Consumer added successfully!")
         End If
         If Not saved Then Exit Sub

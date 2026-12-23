@@ -23,9 +23,9 @@ Partial Class frmConsumer_a
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
         Me.Panel3 = New System.Windows.Forms.Panel()
-        Me.btndelete = New System.Windows.Forms.Button()
-        Me.btnupdate = New System.Windows.Forms.Button()
-        Me.btnnew = New System.Windows.Forms.Button()
+        Me.btndelete = New Sash.UI.Controls.SashButton()
+        Me.btnupdate = New Sash.UI.Controls.SashButton()
+        Me.btnnew = New Sash.UI.Controls.SashButton()
         Me.Panel4 = New System.Windows.Forms.Panel()
         Me.lvconsumer = New System.Windows.Forms.ListView()
         Me.ColumnHeader1 = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
@@ -55,36 +55,30 @@ Partial Class frmConsumer_a
         '
         'btndelete
         '
-        Me.btndelete.BackColor = System.Drawing.Color.Orange
-        Me.btndelete.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.btndelete.Location = New System.Drawing.Point(274, 1)
         Me.btndelete.Name = "btndelete"
         Me.btndelete.Size = New System.Drawing.Size(131, 38)
         Me.btndelete.TabIndex = 2
         Me.btndelete.Text = "Delete"
-        Me.btndelete.UseVisualStyleBackColor = False
+        Me.btndelete.Variant = Sash.UI.Controls.SashButtonVariant.Destructive
         '
         'btnupdate
         '
-        Me.btnupdate.BackColor = System.Drawing.Color.Orange
-        Me.btnupdate.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.btnupdate.Location = New System.Drawing.Point(137, 1)
         Me.btnupdate.Name = "btnupdate"
         Me.btnupdate.Size = New System.Drawing.Size(131, 38)
         Me.btnupdate.TabIndex = 1
         Me.btnupdate.Text = "Update"
-        Me.btnupdate.UseVisualStyleBackColor = False
+        Me.btnupdate.Variant = Sash.UI.Controls.SashButtonVariant.Secondary
         '
         'btnnew
         '
-        Me.btnnew.BackColor = System.Drawing.Color.Orange
-        Me.btnnew.FlatStyle = System.Windows.Forms.FlatStyle.Flat
+        Me.btnnew.AccentOverride = System.Drawing.Color.Orange
         Me.btnnew.Location = New System.Drawing.Point(0, 1)
         Me.btnnew.Name = "btnnew"
         Me.btnnew.Size = New System.Drawing.Size(131, 38)
         Me.btnnew.TabIndex = 0
         Me.btnnew.Text = "New"
-        Me.btnnew.UseVisualStyleBackColor = False
         '
         'Panel4
         '
@@ -198,9 +192,9 @@ Partial Class frmConsumer_a
 
     End Sub
     Friend WithEvents Panel3 As System.Windows.Forms.Panel
-    Friend WithEvents btnnew As System.Windows.Forms.Button
-    Friend WithEvents btndelete As System.Windows.Forms.Button
-    Friend WithEvents btnupdate As System.Windows.Forms.Button
+    Friend WithEvents btnnew As Sash.UI.Controls.SashButton
+    Friend WithEvents btndelete As Sash.UI.Controls.SashButton
+    Friend WithEvents btnupdate As Sash.UI.Controls.SashButton
     Friend WithEvents Panel4 As System.Windows.Forms.Panel
     Friend WithEvents lvconsumer As System.Windows.Forms.ListView
     Friend WithEvents ColumnHeader1 As System.Windows.Forms.ColumnHeader

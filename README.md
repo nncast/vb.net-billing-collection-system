@@ -43,6 +43,7 @@ It allows administrators to create consumer records, generate electricity bills 
 - Record partial or full payments
 - Windows Forms interface with MySQL database integration
 - Adding and editing happen in a dialog, so each section is its list and a cancelled edit writes nothing
+- A mistake is explained right under the field it is in, and what you typed stays
 - A dashboard window that can be resized and maximised: the sections and their lists take the extra room
 
 ## Development environment
@@ -50,7 +51,7 @@ It allows administrators to create consumer records, generate electricity bills 
 | Category | Details |
 | --- | --- |
 | Language | Visual Basic .NET |
-| UI | Windows Forms |
+| UI | Windows Forms, with [Sash.UI](https://github.com/nncast/sash/tree/main/ui) fields and buttons |
 | Framework | .NET Framework 4.8.1 |
 | Database | MySQL / MariaDB (XAMPP or WAMP) — database `dbbilling` |
 | Driver | MySql.Data (MySQL Connector/NET) |
@@ -65,6 +66,7 @@ It allows administrators to create consumer records, generate electricity bills 
 | XAMPP or WAMP (for MySQL) | [XAMPP](https://www.apachefriends.org/index.html) · [WAMP](https://www.wampserver.com/en/) |
 | SQLYog or any MySQL client | [SQLYog](https://github.com/webyog/sqlyog-community/wiki/Downloads) |
 | MySQL .NET Connector (`MySql.Data.dll`) | Included in `lib/` (from [Connector/NET](https://dev.mysql.com/downloads/connector/net/)) |
+| Sash.UI (`Sash.UI.dll`) | Included in `lib/` (from [Sash](https://github.com/nncast/sash/releases)) |
 
 ## Setup and run instructions
 

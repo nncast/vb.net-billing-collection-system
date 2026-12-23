@@ -1,4 +1,6 @@
-﻿' Recording and editing a payment both happen here. The caller sets RecordID
+﻿Imports Sash.UI.Controls
+
+' Recording and editing a payment both happen here. The caller sets RecordID
 ' -- 0 to record a new one, a payment id to edit -- and reads the
 ' DialogResult.
 '
@@ -86,7 +88,7 @@ Public Class DlgPayment
         lblremaining.Text = "₱ " & Format(remaining, "N2")
         txtamount.Text = remaining.ToString("0.00")
         txtamount.Focus()
-        txtamount.SelectAll()
+        txtamount.InnerTextBox.SelectAll()
     End Sub
 
     ' Enter in the amount saves the payment.
@@ -103,23 +105,25 @@ Public Class DlgPayment
 
     Private Sub btnsave_Click(sender As Object, e As EventArgs) Handles btnsave.Click
         Dim payAmount As Decimal
+        If billId = -1 Then
+            txtbillid.Refuse("Double-click a bill")
+            Exit Sub
+        End If
+
+        If Not SashField.AllFilled(dtpdate, txtamount) Then Exit Sub
+
         If Not Decimal.TryParse(txtamount.Text.Trim(), payAmount) Then
-            MsgBox("Invalid amount.", MsgBoxStyle.Exclamation)
+            txtamount.Refuse("Enter an amount")
             Exit Sub
         End If
 
         If payAmount <= 0 Then
-            MsgBox("Payment amount must be greater than zero.", MsgBoxStyle.Exclamation)
-            Exit Sub
-        End If
-
-        If billId = -1 Then
-            MsgBox("Double-click a pending bill to pay it.", MsgBoxStyle.Exclamation)
+            txtamount.Refuse("Must be above zero")
             Exit Sub
         End If
 
         Try
-            BillingLogic.SavePayment(RecordID, billId, dtpdate.Value, payAmount)
+            BillingLogic.SavePayment(RecordID, billId, dtpdate.Value.Value, payAmount)
         Catch ex As Exception
             MsgBox(ex.Message, MsgBoxStyle.Critical)
             Exit Sub
@@ -145,8 +149,8 @@ Public Class DlgPayment
     End Sub
 
     Public Sub clearFields()
-        txtamount.Clear()
-        txtbillid.Clear()
+        txtamount.Text = ""
+        txtbillid.Text = ""
         lblremaining.Text = "₱ 0.00"
         dtpdate.Value = Today
         billId = -1

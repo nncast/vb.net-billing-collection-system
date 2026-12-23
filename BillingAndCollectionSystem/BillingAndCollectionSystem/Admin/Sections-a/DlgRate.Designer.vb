@@ -27,13 +27,12 @@ Partial Class DlgRate
         Me.lblrecordid = New System.Windows.Forms.Label()
         Me.Panel1 = New System.Windows.Forms.Panel()
         Me.pnlinput = New System.Windows.Forms.Panel()
-        Me.Label1 = New System.Windows.Forms.Label()
-        Me.txtrate = New System.Windows.Forms.TextBox()
+        Me.txtrate = New Sash.UI.Controls.SashTextBox()
         Me.ShapeContainer1 = New Microsoft.VisualBasic.PowerPacks.ShapeContainer()
         Me.RectangleShape1 = New Microsoft.VisualBasic.PowerPacks.RectangleShape()
         Me.RectangleShape2 = New Microsoft.VisualBasic.PowerPacks.RectangleShape()
-        Me.btnsave = New System.Windows.Forms.Button()
-        Me.btncancel = New System.Windows.Forms.Button()
+        Me.btnsave = New Sash.UI.Controls.SashButton()
+        Me.btncancel = New Sash.UI.Controls.SashButton()
         Me.pnlheader.SuspendLayout()
         Me.Panel1.SuspendLayout()
         Me.pnlinput.SuspendLayout()
@@ -87,28 +86,18 @@ Partial Class DlgRate
         'pnlinput
         '
         Me.pnlinput.BackColor = System.Drawing.Color.FromArgb(CType(CType(242, Byte), Integer), CType(CType(241, Byte), Integer), CType(CType(239, Byte), Integer))
-        Me.pnlinput.Controls.Add(Me.Label1)
         Me.pnlinput.Controls.Add(Me.txtrate)
         Me.pnlinput.Location = New System.Drawing.Point(12, 17)
         Me.pnlinput.Name = "pnlinput"
         Me.pnlinput.Size = New System.Drawing.Size(444, 110)
         Me.pnlinput.TabIndex = 16
         '
-        'Label1
-        '
-        Me.Label1.AutoSize = True
-        Me.Label1.Location = New System.Drawing.Point(55, 28)
-        Me.Label1.Name = "Label1"
-        Me.Label1.Size = New System.Drawing.Size(58, 24)
-        Me.Label1.TabIndex = 8
-        Me.Label1.Text = "Rate :"
-        '
         'txtrate
         '
-        Me.txtrate.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.txtrate.Location = New System.Drawing.Point(83, 55)
+        Me.txtrate.LabelText = "Rate"
+        Me.txtrate.Location = New System.Drawing.Point(55, 14)
         Me.txtrate.Name = "txtrate"
-        Me.txtrate.Size = New System.Drawing.Size(177, 32)
+        Me.txtrate.Size = New System.Drawing.Size(240, 84)
         Me.txtrate.TabIndex = 7
         '
         'ShapeContainer1
@@ -147,25 +136,21 @@ Partial Class DlgRate
         '
         'btnsave
         '
-        Me.btnsave.BackColor = System.Drawing.Color.Orange
-        Me.btnsave.FlatStyle = System.Windows.Forms.FlatStyle.Flat
+        Me.btnsave.AccentOverride = System.Drawing.Color.Orange
         Me.btnsave.Location = New System.Drawing.Point(336, 212)
         Me.btnsave.Name = "btnsave"
         Me.btnsave.Size = New System.Drawing.Size(131, 38)
         Me.btnsave.TabIndex = 4
         Me.btnsave.Text = "Save"
-        Me.btnsave.UseVisualStyleBackColor = False
         '
         'btncancel
         '
-        Me.btncancel.BackColor = System.Drawing.Color.Orange
-        Me.btncancel.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.btncancel.Location = New System.Drawing.Point(199, 212)
         Me.btncancel.Name = "btncancel"
         Me.btncancel.Size = New System.Drawing.Size(131, 38)
         Me.btncancel.TabIndex = 3
         Me.btncancel.Text = "Cancel"
-        Me.btncancel.UseVisualStyleBackColor = False
+        Me.btncancel.Variant = Sash.UI.Controls.SashButtonVariant.Secondary
         '
         'DlgRate
         '
@@ -204,11 +189,10 @@ Partial Class DlgRate
     Friend WithEvents lblrecordid As System.Windows.Forms.Label
     Friend WithEvents Panel1 As System.Windows.Forms.Panel
     Friend WithEvents pnlinput As System.Windows.Forms.Panel
-    Friend WithEvents Label1 As System.Windows.Forms.Label
-    Friend WithEvents txtrate As System.Windows.Forms.TextBox
+    Friend WithEvents txtrate As Sash.UI.Controls.SashTextBox
     Friend WithEvents ShapeContainer1 As Microsoft.VisualBasic.PowerPacks.ShapeContainer
     Friend WithEvents RectangleShape1 As Microsoft.VisualBasic.PowerPacks.RectangleShape
     Friend WithEvents RectangleShape2 As Microsoft.VisualBasic.PowerPacks.RectangleShape
-    Friend WithEvents btnsave As System.Windows.Forms.Button
-    Friend WithEvents btncancel As System.Windows.Forms.Button
+    Friend WithEvents btnsave As Sash.UI.Controls.SashButton
+    Friend WithEvents btncancel As Sash.UI.Controls.SashButton
 End Class
