@@ -36,9 +36,9 @@ Partial Class frmBills
         Me.ShapeContainer2 = New Microsoft.VisualBasic.PowerPacks.ShapeContainer()
         Me.rec = New Microsoft.VisualBasic.PowerPacks.RectangleShape()
         Me.Panel3 = New System.Windows.Forms.Panel()
-        Me.btndelete = New System.Windows.Forms.Button()
-        Me.btnupdate = New System.Windows.Forms.Button()
-        Me.btnnew = New System.Windows.Forms.Button()
+        Me.btndelete = New Sash.UI.Controls.SashButton()
+        Me.btnupdate = New Sash.UI.Controls.SashButton()
+        Me.btnnew = New Sash.UI.Controls.SashButton()
         Me.Panel5.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.Panel5.SuspendLayout()
         Me.Panel3.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
@@ -156,36 +156,30 @@ Partial Class frmBills
         '
         'btndelete
         '
-        Me.btndelete.BackColor = System.Drawing.Color.Orange
-        Me.btndelete.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.btndelete.Location = New System.Drawing.Point(274, 1)
         Me.btndelete.Name = "btndelete"
         Me.btndelete.Size = New System.Drawing.Size(131, 38)
         Me.btndelete.TabIndex = 2
         Me.btndelete.Text = "Delete"
-        Me.btndelete.UseVisualStyleBackColor = False
+        Me.btndelete.Variant = Sash.UI.Controls.SashButtonVariant.Destructive
         '
         'btnupdate
         '
-        Me.btnupdate.BackColor = System.Drawing.Color.Orange
-        Me.btnupdate.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.btnupdate.Location = New System.Drawing.Point(137, 1)
         Me.btnupdate.Name = "btnupdate"
         Me.btnupdate.Size = New System.Drawing.Size(131, 38)
         Me.btnupdate.TabIndex = 1
         Me.btnupdate.Text = "Update"
-        Me.btnupdate.UseVisualStyleBackColor = False
+        Me.btnupdate.Variant = Sash.UI.Controls.SashButtonVariant.Secondary
         '
         'btnnew
         '
-        Me.btnnew.BackColor = System.Drawing.Color.Orange
-        Me.btnnew.FlatStyle = System.Windows.Forms.FlatStyle.Flat
+        Me.btnnew.AccentOverride = System.Drawing.Color.Orange
         Me.btnnew.Location = New System.Drawing.Point(0, 1)
         Me.btnnew.Name = "btnnew"
         Me.btnnew.Size = New System.Drawing.Size(131, 38)
         Me.btnnew.TabIndex = 0
         Me.btnnew.Text = "New"
-        Me.btnnew.UseVisualStyleBackColor = False
         '
         'frmBills
         '
@@ -221,9 +215,9 @@ Partial Class frmBills
     Friend WithEvents ShapeContainer2 As Microsoft.VisualBasic.PowerPacks.ShapeContainer
     Friend WithEvents rec As Microsoft.VisualBasic.PowerPacks.RectangleShape
     Friend WithEvents Panel3 As System.Windows.Forms.Panel
-    Friend WithEvents btndelete As System.Windows.Forms.Button
-    Friend WithEvents btnupdate As System.Windows.Forms.Button
-    Friend WithEvents btnnew As System.Windows.Forms.Button
+    Friend WithEvents btndelete As Sash.UI.Controls.SashButton
+    Friend WithEvents btnupdate As Sash.UI.Controls.SashButton
+    Friend WithEvents btnnew As Sash.UI.Controls.SashButton
     Friend WithEvents ColumnHeader11 As System.Windows.Forms.ColumnHeader
     Friend WithEvents ColumnHeader12 As System.Windows.Forms.ColumnHeader
 End Class

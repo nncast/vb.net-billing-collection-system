@@ -119,49 +119,48 @@ Public Class DlgReading
         Dim prev As Decimal
         Dim curr As Decimal
 
-        If txtconid.Text.Trim() = "" Then
-            MsgBox("Please select a consumer.", MsgBoxStyle.Exclamation)
-            Exit Sub
-        End If
+        If Not Ui.AllFilled(txtconid, dtpdate, txtprev, txtcurr) Then Exit Sub
 
         If Not Integer.TryParse(txtconid.Text.Trim(), conid) Then
-            MsgBox("Invalid consumer ID.", MsgBoxStyle.Exclamation)
+            Ui.Refuse(txtconid, "Enter a number.")
             Exit Sub
         End If
 
-        If txtprev.Text.Trim() = "" OrElse txtcurr.Text.Trim() = "" Then
-            MsgBox("Previous and Current readings are required.", MsgBoxStyle.Exclamation)
+        ' The field says itself what is wrong with a date it cannot read.
+        If Not dtpdate.IsValid Then
+            dtpdate.Focus()
             Exit Sub
         End If
 
         If Not Decimal.TryParse(txtprev.Text.Trim(), prev) OrElse prev < 0 Then
-            MsgBox("Previous reading must be a valid number.", MsgBoxStyle.Exclamation)
+            Ui.Refuse(txtprev, "Enter a number.")
             Exit Sub
         End If
 
         If Not Decimal.TryParse(txtcurr.Text.Trim(), curr) Then
-            MsgBox("Current reading must be a valid number.", MsgBoxStyle.Exclamation)
+            Ui.Refuse(txtcurr, "Enter a number.")
             Exit Sub
         End If
 
         If curr < prev Then
-            MsgBox("Current reading must be greater than or equal to previous reading.", MsgBoxStyle.Exclamation)
+            Ui.Refuse(txtcurr, "Less than previous.")
             Exit Sub
         End If
 
         If CInt(GetValue("SELECT COUNT(*) FROM tblconsumers WHERE id = @id", P("@id", conid))) = 0 Then
-            MsgBox("Consumer #" & conid & " does not exist.", MsgBoxStyle.Exclamation)
+            Ui.Refuse(txtconid, "No such consumer.")
             Exit Sub
         End If
 
-        Dim readingdate As String = dtpdate.Value.ToString("yyyy-MM-dd")
-        Dim readingMonth As String = dtpdate.Value.ToString("yyyy-MM")
+        Dim readon As Date = dtpdate.Value.Value
+        Dim readingdate As String = readon.ToString("yyyy-MM-dd")
+        Dim readingMonth As String = readon.ToString("yyyy-MM")
 
         ' One reading per consumer per month (the record being edited doesn't count).
         Dim sameMonth As Integer = CInt(GetValue("SELECT COUNT(*) FROM tblreadings WHERE consumerid = @c AND DATE_FORMAT(date, '%Y-%m') = @m AND id <> @id",
                                                  P("@c", conid), P("@m", readingMonth), P("@id", If(RecordID > 0, RecordID, -1))))
         If sameMonth > 0 Then
-            MsgBox(If(RecordID > 0, "Another reading", "A reading") & " already exists for this consumer in " & dtpdate.Value.ToString("MMMM yyyy") & ".", MsgBoxStyle.Exclamation)
+            Ui.Refuse(dtpdate, "Already has a reading for " & readon.ToString("MMMM yyyy") & ".")
             Exit Sub
         End If
 
@@ -197,10 +196,10 @@ Public Class DlgReading
     End Sub
 
     Public Sub clearFields()
-        txtconid.Clear()
-        txtprev.Clear()
-        txtcurr.Clear()
-        txtusage.Clear()
+        txtconid.Text = ""
+        txtprev.Text = ""
+        txtcurr.Text = ""
+        txtusage.Text = ""
         dtpdate.Value = Today
     End Sub
 End Class

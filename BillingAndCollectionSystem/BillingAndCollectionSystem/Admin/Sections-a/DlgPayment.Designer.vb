@@ -38,17 +38,14 @@ Partial Class DlgPayment
         Me.pnlinput = New System.Windows.Forms.Panel()
         Me.Label4 = New System.Windows.Forms.Label()
         Me.lblremaining = New System.Windows.Forms.Label()
-        Me.Label3 = New System.Windows.Forms.Label()
-        Me.Label2 = New System.Windows.Forms.Label()
-        Me.Label1 = New System.Windows.Forms.Label()
-        Me.txtamount = New System.Windows.Forms.TextBox()
-        Me.dtpdate = New System.Windows.Forms.DateTimePicker()
-        Me.txtbillid = New System.Windows.Forms.TextBox()
+        Me.txtamount = New Sash.UI.Controls.SashTextBox()
+        Me.dtpdate = New Sash.UI.Controls.SashDateBox()
+        Me.txtbillid = New Sash.UI.Controls.SashTextBox()
         Me.ShapeContainer1 = New Microsoft.VisualBasic.PowerPacks.ShapeContainer()
         Me.RectangleShape2 = New Microsoft.VisualBasic.PowerPacks.RectangleShape()
         Me.RectangleShape1 = New Microsoft.VisualBasic.PowerPacks.RectangleShape()
-        Me.btnsave = New System.Windows.Forms.Button()
-        Me.btncancel = New System.Windows.Forms.Button()
+        Me.btnsave = New Sash.UI.Controls.SashButton()
+        Me.btncancel = New Sash.UI.Controls.SashButton()
         Me.pnlheader.SuspendLayout()
         Me.Panel1.SuspendLayout()
         Me.pnlinput2.SuspendLayout()
@@ -178,9 +175,6 @@ Partial Class DlgPayment
         Me.pnlinput.BackColor = System.Drawing.Color.FromArgb(CType(CType(242, Byte), Integer), CType(CType(241, Byte), Integer), CType(CType(239, Byte), Integer))
         Me.pnlinput.Controls.Add(Me.Label4)
         Me.pnlinput.Controls.Add(Me.lblremaining)
-        Me.pnlinput.Controls.Add(Me.Label3)
-        Me.pnlinput.Controls.Add(Me.Label2)
-        Me.pnlinput.Controls.Add(Me.Label1)
         Me.pnlinput.Controls.Add(Me.txtamount)
         Me.pnlinput.Controls.Add(Me.dtpdate)
         Me.pnlinput.Controls.Add(Me.txtbillid)
@@ -192,7 +186,7 @@ Partial Class DlgPayment
         'Label4
         '
         Me.Label4.AutoSize = True
-        Me.Label4.Location = New System.Drawing.Point(315, 39)
+        Me.Label4.Location = New System.Drawing.Point(213, 161)
         Me.Label4.Name = "Label4"
         Me.Label4.Size = New System.Drawing.Size(86, 24)
         Me.Label4.TabIndex = 10
@@ -203,60 +197,34 @@ Partial Class DlgPayment
         Me.lblremaining.AutoSize = True
         Me.lblremaining.Font = New System.Drawing.Font("Candara", 13.8!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblremaining.ForeColor = System.Drawing.Color.FromArgb(CType(CType(163, Byte), Integer), CType(CType(79, Byte), Integer), CType(CType(0, Byte), Integer))
-        Me.lblremaining.Location = New System.Drawing.Point(407, 36)
+        Me.lblremaining.Location = New System.Drawing.Point(300, 157)
         Me.lblremaining.Name = "lblremaining"
         Me.lblremaining.Size = New System.Drawing.Size(140, 29)
         Me.lblremaining.TabIndex = 9
         Me.lblremaining.Text = "lblremaining"
         '
-        'Label3
-        '
-        Me.Label3.AutoSize = True
-        Me.Label3.Location = New System.Drawing.Point(28, 163)
-        Me.Label3.Name = "Label3"
-        Me.Label3.Size = New System.Drawing.Size(87, 24)
-        Me.Label3.TabIndex = 8
-        Me.Label3.Text = "Amount :"
-        '
-        'Label2
-        '
-        Me.Label2.AutoSize = True
-        Me.Label2.Location = New System.Drawing.Point(28, 84)
-        Me.Label2.Name = "Label2"
-        Me.Label2.Size = New System.Drawing.Size(59, 24)
-        Me.Label2.TabIndex = 7
-        Me.Label2.Text = "Date :"
-        '
-        'Label1
-        '
-        Me.Label1.AutoSize = True
-        Me.Label1.Location = New System.Drawing.Point(28, 13)
-        Me.Label1.Name = "Label1"
-        Me.Label1.Size = New System.Drawing.Size(68, 24)
-        Me.Label1.TabIndex = 6
-        Me.Label1.Text = "Bill ID :"
-        '
         'txtamount
         '
-        Me.txtamount.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.txtamount.Location = New System.Drawing.Point(32, 190)
+        Me.txtamount.LabelText = "Amount"
+        Me.txtamount.Location = New System.Drawing.Point(32, 132)
         Me.txtamount.Name = "txtamount"
-        Me.txtamount.Size = New System.Drawing.Size(160, 32)
+        Me.txtamount.Size = New System.Drawing.Size(160, 84)
         Me.txtamount.TabIndex = 2
         '
         'dtpdate
         '
-        Me.dtpdate.Location = New System.Drawing.Point(31, 111)
+        Me.dtpdate.LabelText = "Date"
+        Me.dtpdate.Location = New System.Drawing.Point(216, 36)
         Me.dtpdate.Name = "dtpdate"
-        Me.dtpdate.Size = New System.Drawing.Size(344, 32)
+        Me.dtpdate.Size = New System.Drawing.Size(250, 84)
         Me.dtpdate.TabIndex = 1
         '
         'txtbillid
         '
-        Me.txtbillid.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.txtbillid.Location = New System.Drawing.Point(31, 40)
+        Me.txtbillid.LabelText = "Bill ID"
+        Me.txtbillid.Location = New System.Drawing.Point(32, 36)
         Me.txtbillid.Name = "txtbillid"
-        Me.txtbillid.Size = New System.Drawing.Size(100, 32)
+        Me.txtbillid.Size = New System.Drawing.Size(160, 84)
         Me.txtbillid.TabIndex = 0
         '
         'ShapeContainer1
@@ -295,25 +263,21 @@ Partial Class DlgPayment
         '
         'btnsave
         '
-        Me.btnsave.BackColor = System.Drawing.Color.Orange
-        Me.btnsave.FlatStyle = System.Windows.Forms.FlatStyle.Flat
+        Me.btnsave.AccentOverride = System.Drawing.Color.Orange
         Me.btnsave.Location = New System.Drawing.Point(974, 364)
         Me.btnsave.Name = "btnsave"
         Me.btnsave.Size = New System.Drawing.Size(131, 38)
         Me.btnsave.TabIndex = 4
         Me.btnsave.Text = "Save"
-        Me.btnsave.UseVisualStyleBackColor = False
         '
         'btncancel
         '
-        Me.btncancel.BackColor = System.Drawing.Color.Orange
-        Me.btncancel.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.btncancel.Location = New System.Drawing.Point(837, 364)
         Me.btncancel.Name = "btncancel"
         Me.btncancel.Size = New System.Drawing.Size(131, 38)
         Me.btncancel.TabIndex = 3
         Me.btncancel.Text = "Cancel"
-        Me.btncancel.UseVisualStyleBackColor = False
+        Me.btncancel.Variant = Sash.UI.Controls.SashButtonVariant.Secondary
         '
         'DlgPayment
         '
@@ -365,15 +329,12 @@ Partial Class DlgPayment
     Friend WithEvents pnlinput As System.Windows.Forms.Panel
     Friend WithEvents Label4 As System.Windows.Forms.Label
     Friend WithEvents lblremaining As System.Windows.Forms.Label
-    Friend WithEvents Label3 As System.Windows.Forms.Label
-    Friend WithEvents Label2 As System.Windows.Forms.Label
-    Friend WithEvents Label1 As System.Windows.Forms.Label
-    Friend WithEvents txtamount As System.Windows.Forms.TextBox
-    Friend WithEvents dtpdate As System.Windows.Forms.DateTimePicker
-    Friend WithEvents txtbillid As System.Windows.Forms.TextBox
+    Friend WithEvents txtamount As Sash.UI.Controls.SashTextBox
+    Friend WithEvents dtpdate As Sash.UI.Controls.SashDateBox
+    Friend WithEvents txtbillid As Sash.UI.Controls.SashTextBox
     Friend WithEvents ShapeContainer1 As Microsoft.VisualBasic.PowerPacks.ShapeContainer
     Friend WithEvents RectangleShape2 As Microsoft.VisualBasic.PowerPacks.RectangleShape
     Friend WithEvents RectangleShape1 As Microsoft.VisualBasic.PowerPacks.RectangleShape
-    Friend WithEvents btnsave As System.Windows.Forms.Button
-    Friend WithEvents btncancel As System.Windows.Forms.Button
+    Friend WithEvents btnsave As Sash.UI.Controls.SashButton
+    Friend WithEvents btncancel As Sash.UI.Controls.SashButton
 End Class

@@ -28,17 +28,14 @@ Partial Class DlgConsumer
         Me.Panel1 = New System.Windows.Forms.Panel()
         Me.pnlinput = New System.Windows.Forms.Panel()
         Me.Label4 = New System.Windows.Forms.Label()
-        Me.Label3 = New System.Windows.Forms.Label()
         Me.txtaddress = New System.Windows.Forms.TextBox()
-        Me.txtphone = New System.Windows.Forms.MaskedTextBox()
-        Me.Label2 = New System.Windows.Forms.Label()
-        Me.txtlname = New System.Windows.Forms.TextBox()
-        Me.Label1 = New System.Windows.Forms.Label()
-        Me.txtfname = New System.Windows.Forms.TextBox()
+        Me.txtphone = New Sash.UI.Controls.SashTextBox()
+        Me.txtlname = New Sash.UI.Controls.SashTextBox()
+        Me.txtfname = New Sash.UI.Controls.SashTextBox()
         Me.ShapeContainer1 = New Microsoft.VisualBasic.PowerPacks.ShapeContainer()
         Me.RectangleShape1 = New Microsoft.VisualBasic.PowerPacks.RectangleShape()
-        Me.btnsave = New System.Windows.Forms.Button()
-        Me.btncancel = New System.Windows.Forms.Button()
+        Me.btnsave = New Sash.UI.Controls.SashButton()
+        Me.btncancel = New Sash.UI.Controls.SashButton()
         Me.pnlheader.SuspendLayout()
         Me.Panel1.SuspendLayout()
         Me.pnlinput.SuspendLayout()
@@ -93,12 +90,9 @@ Partial Class DlgConsumer
         '
         Me.pnlinput.BackColor = System.Drawing.Color.FromArgb(CType(CType(242, Byte), Integer), CType(CType(241, Byte), Integer), CType(CType(239, Byte), Integer))
         Me.pnlinput.Controls.Add(Me.Label4)
-        Me.pnlinput.Controls.Add(Me.Label3)
         Me.pnlinput.Controls.Add(Me.txtaddress)
         Me.pnlinput.Controls.Add(Me.txtphone)
-        Me.pnlinput.Controls.Add(Me.Label2)
         Me.pnlinput.Controls.Add(Me.txtlname)
-        Me.pnlinput.Controls.Add(Me.Label1)
         Me.pnlinput.Controls.Add(Me.txtfname)
         Me.pnlinput.Location = New System.Drawing.Point(26, 17)
         Me.pnlinput.Name = "pnlinput"
@@ -108,25 +102,16 @@ Partial Class DlgConsumer
         'Label4
         '
         Me.Label4.AutoSize = True
-        Me.Label4.Location = New System.Drawing.Point(679, 42)
+        Me.Label4.Location = New System.Drawing.Point(674, 36)
         Me.Label4.Name = "Label4"
         Me.Label4.Size = New System.Drawing.Size(90, 24)
         Me.Label4.TabIndex = 10
-        Me.Label4.Text = "Address : "
-        '
-        'Label3
-        '
-        Me.Label3.AutoSize = True
-        Me.Label3.Location = New System.Drawing.Point(97, 119)
-        Me.Label3.Name = "Label3"
-        Me.Label3.Size = New System.Drawing.Size(145, 24)
-        Me.Label3.TabIndex = 9
-        Me.Label3.Text = "Phone Number :"
+        Me.Label4.Text = "Address"
         '
         'txtaddress
         '
         Me.txtaddress.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.txtaddress.Location = New System.Drawing.Point(683, 69)
+        Me.txtaddress.Location = New System.Drawing.Point(677, 60)
         Me.txtaddress.Multiline = True
         Me.txtaddress.Name = "txtaddress"
         Me.txtaddress.Size = New System.Drawing.Size(291, 109)
@@ -134,45 +119,27 @@ Partial Class DlgConsumer
         '
         'txtphone
         '
-        Me.txtphone.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.txtphone.Location = New System.Drawing.Point(101, 146)
-        Me.txtphone.Mask = "0000-000-0000"
+        Me.txtphone.HintText = "Like 0917-123-4567"
+        Me.txtphone.LabelText = "Phone number"
+        Me.txtphone.Location = New System.Drawing.Point(97, 132)
         Me.txtphone.Name = "txtphone"
-        Me.txtphone.Size = New System.Drawing.Size(142, 32)
+        Me.txtphone.Size = New System.Drawing.Size(250, 84)
         Me.txtphone.TabIndex = 7
-        '
-        'Label2
-        '
-        Me.Label2.AutoSize = True
-        Me.Label2.Location = New System.Drawing.Point(390, 42)
-        Me.Label2.Name = "Label2"
-        Me.Label2.Size = New System.Drawing.Size(111, 24)
-        Me.Label2.TabIndex = 6
-        Me.Label2.Text = "Last Name : "
         '
         'txtlname
         '
-        Me.txtlname.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.txtlname.Location = New System.Drawing.Point(394, 69)
+        Me.txtlname.LabelText = "Last name"
+        Me.txtlname.Location = New System.Drawing.Point(387, 36)
         Me.txtlname.Name = "txtlname"
-        Me.txtlname.Size = New System.Drawing.Size(233, 32)
+        Me.txtlname.Size = New System.Drawing.Size(250, 84)
         Me.txtlname.TabIndex = 5
-        '
-        'Label1
-        '
-        Me.Label1.AutoSize = True
-        Me.Label1.Location = New System.Drawing.Point(97, 42)
-        Me.Label1.Name = "Label1"
-        Me.Label1.Size = New System.Drawing.Size(108, 24)
-        Me.Label1.TabIndex = 4
-        Me.Label1.Text = "First Name :"
         '
         'txtfname
         '
-        Me.txtfname.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.txtfname.Location = New System.Drawing.Point(101, 69)
+        Me.txtfname.LabelText = "First name"
+        Me.txtfname.Location = New System.Drawing.Point(97, 36)
         Me.txtfname.Name = "txtfname"
-        Me.txtfname.Size = New System.Drawing.Size(233, 32)
+        Me.txtfname.Size = New System.Drawing.Size(250, 84)
         Me.txtfname.TabIndex = 1
         '
         'ShapeContainer1
@@ -200,25 +167,21 @@ Partial Class DlgConsumer
         '
         'btnsave
         '
-        Me.btnsave.BackColor = System.Drawing.Color.Orange
-        Me.btnsave.FlatStyle = System.Windows.Forms.FlatStyle.Flat
+        Me.btnsave.AccentOverride = System.Drawing.Color.Orange
         Me.btnsave.Location = New System.Drawing.Point(974, 364)
         Me.btnsave.Name = "btnsave"
         Me.btnsave.Size = New System.Drawing.Size(131, 38)
         Me.btnsave.TabIndex = 4
         Me.btnsave.Text = "Save"
-        Me.btnsave.UseVisualStyleBackColor = False
         '
         'btncancel
         '
-        Me.btncancel.BackColor = System.Drawing.Color.Orange
-        Me.btncancel.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.btncancel.Location = New System.Drawing.Point(837, 364)
         Me.btncancel.Name = "btncancel"
         Me.btncancel.Size = New System.Drawing.Size(131, 38)
         Me.btncancel.TabIndex = 3
         Me.btncancel.Text = "Cancel"
-        Me.btncancel.UseVisualStyleBackColor = False
+        Me.btncancel.Variant = Sash.UI.Controls.SashButtonVariant.Secondary
         '
         'DlgConsumer
         '
@@ -258,15 +221,12 @@ Partial Class DlgConsumer
     Friend WithEvents Panel1 As System.Windows.Forms.Panel
     Friend WithEvents pnlinput As System.Windows.Forms.Panel
     Friend WithEvents Label4 As System.Windows.Forms.Label
-    Friend WithEvents Label3 As System.Windows.Forms.Label
     Friend WithEvents txtaddress As System.Windows.Forms.TextBox
-    Friend WithEvents txtphone As System.Windows.Forms.MaskedTextBox
-    Friend WithEvents Label2 As System.Windows.Forms.Label
-    Friend WithEvents txtlname As System.Windows.Forms.TextBox
-    Friend WithEvents Label1 As System.Windows.Forms.Label
-    Friend WithEvents txtfname As System.Windows.Forms.TextBox
+    Friend WithEvents txtphone As Sash.UI.Controls.SashTextBox
+    Friend WithEvents txtlname As Sash.UI.Controls.SashTextBox
+    Friend WithEvents txtfname As Sash.UI.Controls.SashTextBox
     Friend WithEvents ShapeContainer1 As Microsoft.VisualBasic.PowerPacks.ShapeContainer
     Friend WithEvents RectangleShape1 As Microsoft.VisualBasic.PowerPacks.RectangleShape
-    Friend WithEvents btnsave As System.Windows.Forms.Button
-    Friend WithEvents btncancel As System.Windows.Forms.Button
+    Friend WithEvents btnsave As Sash.UI.Controls.SashButton
+    Friend WithEvents btncancel As Sash.UI.Controls.SashButton
 End Class

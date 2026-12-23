@@ -31,12 +31,9 @@ Public Class DlgRate
 
     Private Sub btnsave_Click(sender As Object, e As EventArgs) Handles btnsave.Click
         Dim rate As Decimal
-        If txtrate.Text.Trim() = "" Then
-            MsgBox("Rate is required!", MsgBoxStyle.Critical)
-            Exit Sub
-        End If
+        If Not Ui.AllFilled(txtrate) Then Exit Sub
         If Not Decimal.TryParse(txtrate.Text.Trim(), rate) OrElse rate <= 0 Then
-            MsgBox("Rate must be a number greater than zero.", MsgBoxStyle.Critical)
+            Ui.Refuse(txtrate, "Enter a number above zero.")
             Exit Sub
         End If
 

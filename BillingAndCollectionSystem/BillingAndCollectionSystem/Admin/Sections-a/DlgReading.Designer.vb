@@ -34,21 +34,16 @@ Partial Class DlgReading
         Me.ColumnHeader2 = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
         Me.txtsearchcon = New System.Windows.Forms.TextBox()
         Me.pnlinput = New System.Windows.Forms.Panel()
-        Me.Label7 = New System.Windows.Forms.Label()
-        Me.txtusage = New System.Windows.Forms.TextBox()
-        Me.Label4 = New System.Windows.Forms.Label()
-        Me.Label3 = New System.Windows.Forms.Label()
-        Me.Label2 = New System.Windows.Forms.Label()
-        Me.Label1 = New System.Windows.Forms.Label()
-        Me.txtcurr = New System.Windows.Forms.TextBox()
-        Me.txtprev = New System.Windows.Forms.TextBox()
-        Me.dtpdate = New System.Windows.Forms.DateTimePicker()
-        Me.txtconid = New System.Windows.Forms.TextBox()
+        Me.txtusage = New Sash.UI.Controls.SashTextBox()
+        Me.txtcurr = New Sash.UI.Controls.SashTextBox()
+        Me.txtprev = New Sash.UI.Controls.SashTextBox()
+        Me.dtpdate = New Sash.UI.Controls.SashDateBox()
+        Me.txtconid = New Sash.UI.Controls.SashTextBox()
         Me.ShapeContainer1 = New Microsoft.VisualBasic.PowerPacks.ShapeContainer()
         Me.RectangleShape2 = New Microsoft.VisualBasic.PowerPacks.RectangleShape()
         Me.RectangleShape1 = New Microsoft.VisualBasic.PowerPacks.RectangleShape()
-        Me.btnsave = New System.Windows.Forms.Button()
-        Me.btncancel = New System.Windows.Forms.Button()
+        Me.btnsave = New Sash.UI.Controls.SashButton()
+        Me.btncancel = New Sash.UI.Controls.SashButton()
         Me.pnlheader.SuspendLayout()
         Me.Panel1.SuspendLayout()
         Me.pnlinput2.SuspendLayout()
@@ -166,12 +161,7 @@ Partial Class DlgReading
         'pnlinput
         '
         Me.pnlinput.BackColor = System.Drawing.Color.FromArgb(CType(CType(242, Byte), Integer), CType(CType(241, Byte), Integer), CType(CType(239, Byte), Integer))
-        Me.pnlinput.Controls.Add(Me.Label7)
         Me.pnlinput.Controls.Add(Me.txtusage)
-        Me.pnlinput.Controls.Add(Me.Label4)
-        Me.pnlinput.Controls.Add(Me.Label3)
-        Me.pnlinput.Controls.Add(Me.Label2)
-        Me.pnlinput.Controls.Add(Me.Label1)
         Me.pnlinput.Controls.Add(Me.txtcurr)
         Me.pnlinput.Controls.Add(Me.txtprev)
         Me.pnlinput.Controls.Add(Me.dtpdate)
@@ -181,88 +171,44 @@ Partial Class DlgReading
         Me.pnlinput.Size = New System.Drawing.Size(602, 255)
         Me.pnlinput.TabIndex = 5
         '
-        'Label7
-        '
-        Me.Label7.AutoSize = True
-        Me.Label7.Location = New System.Drawing.Point(404, 163)
-        Me.Label7.Name = "Label7"
-        Me.Label7.Size = New System.Drawing.Size(72, 24)
-        Me.Label7.TabIndex = 11
-        Me.Label7.Text = "Usage :"
-        '
         'txtusage
         '
-        Me.txtusage.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.txtusage.Location = New System.Drawing.Point(408, 190)
+        Me.txtusage.LabelText = "Usage"
+        Me.txtusage.Location = New System.Drawing.Point(400, 132)
         Me.txtusage.Name = "txtusage"
-        Me.txtusage.Size = New System.Drawing.Size(161, 32)
+        Me.txtusage.Size = New System.Drawing.Size(160, 84)
         Me.txtusage.TabIndex = 10
-        '
-        'Label4
-        '
-        Me.Label4.AutoSize = True
-        Me.Label4.Location = New System.Drawing.Point(218, 163)
-        Me.Label4.Name = "Label4"
-        Me.Label4.Size = New System.Drawing.Size(156, 24)
-        Me.Label4.TabIndex = 9
-        Me.Label4.Text = "Current Reading :"
-        '
-        'Label3
-        '
-        Me.Label3.AutoSize = True
-        Me.Label3.Location = New System.Drawing.Point(28, 163)
-        Me.Label3.Name = "Label3"
-        Me.Label3.Size = New System.Drawing.Size(164, 24)
-        Me.Label3.TabIndex = 8
-        Me.Label3.Text = "Previous Reading :"
-        '
-        'Label2
-        '
-        Me.Label2.AutoSize = True
-        Me.Label2.Location = New System.Drawing.Point(28, 84)
-        Me.Label2.Name = "Label2"
-        Me.Label2.Size = New System.Drawing.Size(59, 24)
-        Me.Label2.TabIndex = 7
-        Me.Label2.Text = "Date :"
-        '
-        'Label1
-        '
-        Me.Label1.AutoSize = True
-        Me.Label1.Location = New System.Drawing.Point(28, 13)
-        Me.Label1.Name = "Label1"
-        Me.Label1.Size = New System.Drawing.Size(127, 24)
-        Me.Label1.TabIndex = 6
-        Me.Label1.Text = "Consumer ID :"
         '
         'txtcurr
         '
-        Me.txtcurr.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.txtcurr.Location = New System.Drawing.Point(222, 190)
+        Me.txtcurr.LabelText = "Current reading"
+        Me.txtcurr.Location = New System.Drawing.Point(216, 132)
         Me.txtcurr.Name = "txtcurr"
-        Me.txtcurr.Size = New System.Drawing.Size(161, 32)
+        Me.txtcurr.Size = New System.Drawing.Size(160, 84)
         Me.txtcurr.TabIndex = 3
         '
         'txtprev
         '
-        Me.txtprev.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.txtprev.Location = New System.Drawing.Point(32, 190)
+        Me.txtprev.LabelText = "Previous reading"
+        Me.txtprev.Location = New System.Drawing.Point(32, 132)
         Me.txtprev.Name = "txtprev"
-        Me.txtprev.Size = New System.Drawing.Size(160, 32)
+        Me.txtprev.Size = New System.Drawing.Size(160, 84)
         Me.txtprev.TabIndex = 2
         '
         'dtpdate
         '
-        Me.dtpdate.Location = New System.Drawing.Point(31, 111)
+        Me.dtpdate.LabelText = "Date"
+        Me.dtpdate.Location = New System.Drawing.Point(216, 36)
         Me.dtpdate.Name = "dtpdate"
-        Me.dtpdate.Size = New System.Drawing.Size(344, 32)
+        Me.dtpdate.Size = New System.Drawing.Size(344, 84)
         Me.dtpdate.TabIndex = 1
         '
         'txtconid
         '
-        Me.txtconid.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.txtconid.Location = New System.Drawing.Point(31, 40)
+        Me.txtconid.LabelText = "Consumer ID"
+        Me.txtconid.Location = New System.Drawing.Point(32, 36)
         Me.txtconid.Name = "txtconid"
-        Me.txtconid.Size = New System.Drawing.Size(100, 32)
+        Me.txtconid.Size = New System.Drawing.Size(160, 84)
         Me.txtconid.TabIndex = 0
         '
         'ShapeContainer1
@@ -301,25 +247,21 @@ Partial Class DlgReading
         '
         'btnsave
         '
-        Me.btnsave.BackColor = System.Drawing.Color.Orange
-        Me.btnsave.FlatStyle = System.Windows.Forms.FlatStyle.Flat
+        Me.btnsave.AccentOverride = System.Drawing.Color.Orange
         Me.btnsave.Location = New System.Drawing.Point(974, 364)
         Me.btnsave.Name = "btnsave"
         Me.btnsave.Size = New System.Drawing.Size(131, 38)
         Me.btnsave.TabIndex = 4
         Me.btnsave.Text = "Save"
-        Me.btnsave.UseVisualStyleBackColor = False
         '
         'btncancel
         '
-        Me.btncancel.BackColor = System.Drawing.Color.Orange
-        Me.btncancel.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.btncancel.Location = New System.Drawing.Point(837, 364)
         Me.btncancel.Name = "btncancel"
         Me.btncancel.Size = New System.Drawing.Size(131, 38)
         Me.btncancel.TabIndex = 3
         Me.btncancel.Text = "Cancel"
-        Me.btncancel.UseVisualStyleBackColor = False
+        Me.btncancel.Variant = Sash.UI.Controls.SashButtonVariant.Secondary
         '
         'DlgReading
         '
@@ -367,19 +309,14 @@ Partial Class DlgReading
     Friend WithEvents ColumnHeader2 As System.Windows.Forms.ColumnHeader
     Friend WithEvents txtsearchcon As System.Windows.Forms.TextBox
     Friend WithEvents pnlinput As System.Windows.Forms.Panel
-    Friend WithEvents Label7 As System.Windows.Forms.Label
-    Friend WithEvents txtusage As System.Windows.Forms.TextBox
-    Friend WithEvents Label4 As System.Windows.Forms.Label
-    Friend WithEvents Label3 As System.Windows.Forms.Label
-    Friend WithEvents Label2 As System.Windows.Forms.Label
-    Friend WithEvents Label1 As System.Windows.Forms.Label
-    Friend WithEvents txtcurr As System.Windows.Forms.TextBox
-    Friend WithEvents txtprev As System.Windows.Forms.TextBox
-    Friend WithEvents dtpdate As System.Windows.Forms.DateTimePicker
-    Friend WithEvents txtconid As System.Windows.Forms.TextBox
+    Friend WithEvents txtusage As Sash.UI.Controls.SashTextBox
+    Friend WithEvents txtcurr As Sash.UI.Controls.SashTextBox
+    Friend WithEvents txtprev As Sash.UI.Controls.SashTextBox
+    Friend WithEvents dtpdate As Sash.UI.Controls.SashDateBox
+    Friend WithEvents txtconid As Sash.UI.Controls.SashTextBox
     Friend WithEvents ShapeContainer1 As Microsoft.VisualBasic.PowerPacks.ShapeContainer
     Friend WithEvents RectangleShape2 As Microsoft.VisualBasic.PowerPacks.RectangleShape
     Friend WithEvents RectangleShape1 As Microsoft.VisualBasic.PowerPacks.RectangleShape
-    Friend WithEvents btnsave As System.Windows.Forms.Button
-    Friend WithEvents btncancel As System.Windows.Forms.Button
+    Friend WithEvents btnsave As Sash.UI.Controls.SashButton
+    Friend WithEvents btncancel As Sash.UI.Controls.SashButton
 End Class
