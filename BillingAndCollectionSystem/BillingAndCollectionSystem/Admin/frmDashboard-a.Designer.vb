@@ -245,7 +245,7 @@ Partial Class frmDashboard
         'Label3
         '
         Me.Label3.AutoSize = True
-        Me.Label3.ForeColor = System.Drawing.Color.DimGray
+        Me.Label3.ForeColor = System.Drawing.Color.FromArgb(CType(CType(95, Byte), Integer), CType(CType(95, Byte), Integer), CType(CType(95, Byte), Integer))
         Me.Label3.Location = New System.Drawing.Point(21, 511)
         Me.Label3.Name = "Label3"
         Me.Label3.Size = New System.Drawing.Size(67, 24)
@@ -525,7 +525,7 @@ Partial Class frmDashboard
         '
         Me.lblloc2.AutoSize = True
         Me.lblloc2.BackColor = System.Drawing.Color.FromArgb(CType(CType(241, Byte), Integer), CType(CType(237, Byte), Integer), CType(CType(225, Byte), Integer))
-        Me.lblloc2.ForeColor = System.Drawing.Color.DarkOrange
+        Me.lblloc2.ForeColor = System.Drawing.Color.FromArgb(CType(CType(163, Byte), Integer), CType(CType(79, Byte), Integer), CType(CType(0, Byte), Integer))
         Me.lblloc2.Location = New System.Drawing.Point(156, 43)
         Me.lblloc2.Name = "lblloc2"
         Me.lblloc2.Size = New System.Drawing.Size(60, 24)
