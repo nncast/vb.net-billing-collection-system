@@ -83,6 +83,12 @@ Public Class DlgReading
         txtcurr.Focus()
     End Sub
 
+    ' Enter belongs to the search box here. Without this the dialog takes it first and
+    ' presses Save.
+    Private Sub txtsearchcon_PreviewKeyDown(sender As Object, e As PreviewKeyDownEventArgs) Handles txtsearchcon.PreviewKeyDown
+        If e.KeyCode = Keys.Enter Then e.IsInputKey = True
+    End Sub
+
     ' Enter in the consumer search picks the first match, ready for its current reading.
     Private Sub txtsearchcon_KeyDown(sender As Object, e As KeyEventArgs) Handles txtsearchcon.KeyDown
         If e.KeyCode <> Keys.Enter OrElse lvconsumers.Items.Count = 0 Then Exit Sub
