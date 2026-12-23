@@ -1,4 +1,6 @@
-﻿' Adding and editing a consumer both happen here. The caller sets RecordID --
+﻿Imports Sash.UI.Controls
+
+' Adding and editing a consumer both happen here. The caller sets RecordID --
 ' 0 to add, a consumer id to edit -- and reads the DialogResult: OK means the
 ' consumer was written, anything else means nothing was.
 Public Class DlgConsumer
@@ -43,17 +45,11 @@ Public Class DlgConsumer
     End Function
 
     Private Sub btnsave_Click(sender As Object, e As EventArgs) Handles btnsave.Click
-        If Not Ui.AllFilled(txtfname, txtlname, txtphone) Then Exit Sub
+        If Not SashField.AllFilled(txtfname, txtlname, txtphone, txtaddress) Then Exit Sub
 
         Dim phone As String = PhoneNumber()
         If phone = "" Then
-            Ui.Refuse(txtphone, "Enter 11 digits.")
-            Exit Sub
-        End If
-
-        If txtaddress.Text.Trim() = "" Then
-            MsgBox("An address is required.", MsgBoxStyle.Critical, "Validation Error")
-            txtaddress.Focus()
+            txtphone.Refuse("Enter 11 digits")
             Exit Sub
         End If
 

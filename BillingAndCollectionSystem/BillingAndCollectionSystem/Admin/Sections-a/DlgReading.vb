@@ -1,4 +1,6 @@
-﻿' Adding and editing a reading both happen here. The caller sets RecordID --
+﻿Imports Sash.UI.Controls
+
+' Adding and editing a reading both happen here. The caller sets RecordID --
 ' 0 to add, a reading id to edit -- and reads the DialogResult.
 '
 ' Readings come in batches each month, so a new one does not close the dialog:
@@ -119,36 +121,30 @@ Public Class DlgReading
         Dim prev As Decimal
         Dim curr As Decimal
 
-        If Not Ui.AllFilled(txtconid, dtpdate, txtprev, txtcurr) Then Exit Sub
+        If Not SashField.AllFilled(txtconid, dtpdate, txtprev, txtcurr) Then Exit Sub
 
         If Not Integer.TryParse(txtconid.Text.Trim(), conid) Then
-            Ui.Refuse(txtconid, "Enter a number.")
-            Exit Sub
-        End If
-
-        ' The field says itself what is wrong with a date it cannot read.
-        If Not dtpdate.IsValid Then
-            dtpdate.Focus()
+            txtconid.Refuse("Enter a number")
             Exit Sub
         End If
 
         If Not Decimal.TryParse(txtprev.Text.Trim(), prev) OrElse prev < 0 Then
-            Ui.Refuse(txtprev, "Enter a number.")
+            txtprev.Refuse("Enter a number")
             Exit Sub
         End If
 
         If Not Decimal.TryParse(txtcurr.Text.Trim(), curr) Then
-            Ui.Refuse(txtcurr, "Enter a number.")
+            txtcurr.Refuse("Enter a number")
             Exit Sub
         End If
 
         If curr < prev Then
-            Ui.Refuse(txtcurr, "Less than previous.")
+            txtcurr.Refuse("Less than previous")
             Exit Sub
         End If
 
         If CInt(GetValue("SELECT COUNT(*) FROM tblconsumers WHERE id = @id", P("@id", conid))) = 0 Then
-            Ui.Refuse(txtconid, "No such consumer.")
+            txtconid.Refuse("No such consumer")
             Exit Sub
         End If
 
@@ -160,7 +156,7 @@ Public Class DlgReading
         Dim sameMonth As Integer = CInt(GetValue("SELECT COUNT(*) FROM tblreadings WHERE consumerid = @c AND DATE_FORMAT(date, '%Y-%m') = @m AND id <> @id",
                                                  P("@c", conid), P("@m", readingMonth), P("@id", If(RecordID > 0, RecordID, -1))))
         If sameMonth > 0 Then
-            Ui.Refuse(dtpdate, "Already has a reading for " & readon.ToString("MMMM yyyy") & ".")
+            dtpdate.Refuse("Already has a reading for " & readon.ToString("MMMM yyyy"))
             Exit Sub
         End If
 

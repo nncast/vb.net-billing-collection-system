@@ -27,8 +27,7 @@ Partial Class DlgConsumer
         Me.lblrecordid = New System.Windows.Forms.Label()
         Me.Panel1 = New System.Windows.Forms.Panel()
         Me.pnlinput = New System.Windows.Forms.Panel()
-        Me.Label4 = New System.Windows.Forms.Label()
-        Me.txtaddress = New System.Windows.Forms.TextBox()
+        Me.txtaddress = New Sash.UI.Controls.SashTextBox()
         Me.txtphone = New Sash.UI.Controls.SashTextBox()
         Me.txtlname = New Sash.UI.Controls.SashTextBox()
         Me.txtfname = New Sash.UI.Controls.SashTextBox()
@@ -89,7 +88,6 @@ Partial Class DlgConsumer
         'pnlinput
         '
         Me.pnlinput.BackColor = System.Drawing.Color.FromArgb(CType(CType(242, Byte), Integer), CType(CType(241, Byte), Integer), CType(CType(239, Byte), Integer))
-        Me.pnlinput.Controls.Add(Me.Label4)
         Me.pnlinput.Controls.Add(Me.txtaddress)
         Me.pnlinput.Controls.Add(Me.txtphone)
         Me.pnlinput.Controls.Add(Me.txtlname)
@@ -99,22 +97,13 @@ Partial Class DlgConsumer
         Me.pnlinput.Size = New System.Drawing.Size(1065, 255)
         Me.pnlinput.TabIndex = 5
         '
-        'Label4
-        '
-        Me.Label4.AutoSize = True
-        Me.Label4.Location = New System.Drawing.Point(674, 36)
-        Me.Label4.Name = "Label4"
-        Me.Label4.Size = New System.Drawing.Size(90, 24)
-        Me.Label4.TabIndex = 10
-        Me.Label4.Text = "Address"
-        '
         'txtaddress
         '
-        Me.txtaddress.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.txtaddress.Location = New System.Drawing.Point(677, 60)
+        Me.txtaddress.LabelText = "Address"
+        Me.txtaddress.Location = New System.Drawing.Point(677, 36)
         Me.txtaddress.Multiline = True
         Me.txtaddress.Name = "txtaddress"
-        Me.txtaddress.Size = New System.Drawing.Size(291, 109)
+        Me.txtaddress.Size = New System.Drawing.Size(291, 180)
         Me.txtaddress.TabIndex = 8
         '
         'txtphone
@@ -220,8 +209,7 @@ Partial Class DlgConsumer
     Friend WithEvents lblrecordid As System.Windows.Forms.Label
     Friend WithEvents Panel1 As System.Windows.Forms.Panel
     Friend WithEvents pnlinput As System.Windows.Forms.Panel
-    Friend WithEvents Label4 As System.Windows.Forms.Label
-    Friend WithEvents txtaddress As System.Windows.Forms.TextBox
+    Friend WithEvents txtaddress As Sash.UI.Controls.SashTextBox
     Friend WithEvents txtphone As Sash.UI.Controls.SashTextBox
     Friend WithEvents txtlname As Sash.UI.Controls.SashTextBox
     Friend WithEvents txtfname As Sash.UI.Controls.SashTextBox

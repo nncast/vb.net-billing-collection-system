@@ -1,4 +1,6 @@
-﻿' Adding and editing a rate both happen here. The caller sets RecordID -- 0 to
+﻿Imports Sash.UI.Controls
+
+' Adding and editing a rate both happen here. The caller sets RecordID -- 0 to
 ' add, a rate id to edit -- and reads the DialogResult: OK means the rate was
 ' written, anything else means nothing was.
 Public Class DlgRate
@@ -31,9 +33,9 @@ Public Class DlgRate
 
     Private Sub btnsave_Click(sender As Object, e As EventArgs) Handles btnsave.Click
         Dim rate As Decimal
-        If Not Ui.AllFilled(txtrate) Then Exit Sub
+        If Not SashField.AllFilled(txtrate) Then Exit Sub
         If Not Decimal.TryParse(txtrate.Text.Trim(), rate) OrElse rate <= 0 Then
-            Ui.Refuse(txtrate, "Enter a number above zero.")
+            txtrate.Refuse("Enter a number above zero")
             Exit Sub
         End If
 

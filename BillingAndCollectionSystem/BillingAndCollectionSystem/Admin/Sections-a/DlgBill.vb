@@ -1,4 +1,6 @@
-﻿' Creating and editing a bill both happen here. The caller sets RecordID -- 0
+﻿Imports Sash.UI.Controls
+
+' Creating and editing a bill both happen here. The caller sets RecordID -- 0
 ' to create, a bill id to edit -- and reads the DialogResult.
 '
 ' Bills go out in batches, so a new one does not close the dialog: it saves,
@@ -99,29 +101,24 @@ Public Class DlgBill
         Dim readid As Integer
         Dim amount As Decimal
 
-        If Not Ui.AllFilled(txtreadid, dtpdate, txtamount, cmbstatus) Then Exit Sub
+        If Not SashField.AllFilled(txtreadid, dtpdate, txtamount, cmbstatus) Then Exit Sub
 
         If Not Integer.TryParse(txtreadid.Text.Trim(), readid) Then
-            Ui.Refuse(txtreadid, "Enter a number.")
+            txtreadid.Refuse("Enter a number")
             Exit Sub
         End If
 
-        ' The field says itself what is wrong with a date it cannot read.
-        If Not dtpdate.IsValid Then
-            dtpdate.Focus()
-            Exit Sub
-        End If
         Dim duedate As Date = dtpdate.Value.Value
 
         ' Only new bills need a future due date; an existing bill may already be overdue
         ' and still has to be editable (e.g. to mark it as paid).
         If RecordID = 0 AndAlso duedate < Today Then
-            Ui.Refuse(dtpdate, "This cannot be in the past.")
+            dtpdate.Refuse("This cannot be in the past")
             Exit Sub
         End If
 
         If Not Decimal.TryParse(txtamount.Text.Trim(), amount) OrElse amount < 0 Then
-            Ui.Refuse(txtamount, "Enter an amount.")
+            txtamount.Refuse("Enter an amount")
             Exit Sub
         End If
 

@@ -1,4 +1,6 @@
-﻿' Recording and editing a payment both happen here. The caller sets RecordID
+﻿Imports Sash.UI.Controls
+
+' Recording and editing a payment both happen here. The caller sets RecordID
 ' -- 0 to record a new one, a payment id to edit -- and reads the
 ' DialogResult.
 '
@@ -104,25 +106,19 @@ Public Class DlgPayment
     Private Sub btnsave_Click(sender As Object, e As EventArgs) Handles btnsave.Click
         Dim payAmount As Decimal
         If billId = -1 Then
-            Ui.Refuse(txtbillid, "Double-click a bill.")
+            txtbillid.Refuse("Double-click a bill")
             Exit Sub
         End If
 
-        If Not Ui.AllFilled(dtpdate, txtamount) Then Exit Sub
-
-        ' The field says itself what is wrong with a date it cannot read.
-        If Not dtpdate.IsValid Then
-            dtpdate.Focus()
-            Exit Sub
-        End If
+        If Not SashField.AllFilled(dtpdate, txtamount) Then Exit Sub
 
         If Not Decimal.TryParse(txtamount.Text.Trim(), payAmount) Then
-            Ui.Refuse(txtamount, "Enter an amount.")
+            txtamount.Refuse("Enter an amount")
             Exit Sub
         End If
 
         If payAmount <= 0 Then
-            Ui.Refuse(txtamount, "Must be above zero.")
+            txtamount.Refuse("Must be above zero")
             Exit Sub
         End If
 
