@@ -22,7 +22,7 @@
 **VOLT** is a desktop billing and collection system developed in **VB.NET** for utility service providers to manage consumer billing and payments.
 It allows administrators to create consumer records, generate electricity bills based on meter readings, and track collections and payments.
 
-> **Current version: v0.6.0**. New fields and buttons, and each mistake is explained under its field. See [Releases](https://github.com/nncast/vb.net-billing-collection-system/releases) for what changed in each version.
+> **Current version: v0.6.0**. New fields and buttons that explain missing and wrong values right under the field. See [Releases](https://github.com/nncast/vb.net-billing-collection-system/releases) for what changed in each version.
 
 <p align="center">
   <img src="assets/screenshots/home.png" width="400" alt="Home dashboard"/>
@@ -43,7 +43,7 @@ It allows administrators to create consumer records, generate electricity bills 
 - Record partial or full payments
 - Windows Forms interface with MySQL database integration
 - Adding and editing happen in a dialog, so each section is its list and a cancelled edit writes nothing
-- A mistake is explained right under the field it is in, and what you typed stays
+- Missing and wrong values are explained right under their field, and what you typed stays
 - A dashboard window that can be resized and maximised: the sections and their lists take the extra room
 
 ## Development environment
