@@ -117,7 +117,7 @@ Partial Class DlgPayment
         '
         Me.Label8.AutoSize = True
         Me.Label8.Font = New System.Drawing.Font("Candara", 13.8!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label8.ForeColor = System.Drawing.Color.DarkOrange
+        Me.Label8.ForeColor = System.Drawing.Color.FromArgb(CType(CType(163, Byte), Integer), CType(CType(79, Byte), Integer), CType(CType(0, Byte), Integer))
         Me.Label8.Location = New System.Drawing.Point(4, 7)
         Me.Label8.Name = "Label8"
         Me.Label8.Size = New System.Drawing.Size(143, 29)
@@ -202,7 +202,7 @@ Partial Class DlgPayment
         '
         Me.lblremaining.AutoSize = True
         Me.lblremaining.Font = New System.Drawing.Font("Candara", 13.8!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblremaining.ForeColor = System.Drawing.Color.DarkOrange
+        Me.lblremaining.ForeColor = System.Drawing.Color.FromArgb(CType(CType(163, Byte), Integer), CType(CType(79, Byte), Integer), CType(CType(0, Byte), Integer))
         Me.lblremaining.Location = New System.Drawing.Point(407, 36)
         Me.lblremaining.Name = "lblremaining"
         Me.lblremaining.Size = New System.Drawing.Size(140, 29)
